@@ -2,6 +2,7 @@
 title: "Underfloor Heating Running Costs UK: What Your Bill Can Tell You"
 description: "How to check UK underfloor heating costs using kWh, unit rates and standing charges, and why household bills rarely identify wet UFH costs alone."
 published: 2026-10-23
+updated: 2026-12-12
 summary: "Work out the billed energy component and separate evidence from assumptions about the floor."
 order: 5
 related: ["should-underfloor-heating-be-on-all-the-time", "underfloor-heating-not-getting-warm"]
@@ -36,6 +37,12 @@ These are examples from the book, not current tariff quotes or predicted savings
 **Wet underfloor heating** distributes heat made elsewhere. Its cost depends on what supplies it—gas boiler, heat pump or another source—and how the home is controlled and insulated. The floor itself is an emitter, not a fuel.
 
 A heat pump's electrical input is not the same as heat delivered, and a single displayed efficiency number does not reliably allocate heat to a particular floor zone. You need appropriate metering and interpretation before claiming a zone-specific cost.
+
+### How do I use a week of heat pump readings?
+
+Suppose a dedicated heat pump electricity meter rises from 1,240 to 1,345 kWh over seven days. The pump used 105 kWh, averaging 15 kWh per day. At an illustrative flat rate of 25p per kWh, that costs £3.75 per day or £26.25 for the week, excluding standing charges.
+
+In the [UK heat pump running cost calculator](/tools/heat-pump-running-cost-calculator/), choose electricity use and **Per day**, then enter 15 kWh for this example. Entering 105 would count a whole week as one day. If the pump also heats your hot water, the £26.25 includes that work. Use this week to check the bill for those dates, since a cold week can overstate typical annual use.
 
 ## Five steps to investigate a higher bill
 

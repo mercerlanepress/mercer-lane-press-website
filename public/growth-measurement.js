@@ -1,6 +1,8 @@
 // Consent-gated funnel counts. Never read form fields, link text or arbitrary URL parameters.
 (() => {
   const routes = {
+    '/5g-home-internet/': ['5g-home-internet', 'guide', '5g_hub'],
+    '/underfloor-heating-owners/': ['underfloor-heating-owners', 'guide', 'underfloor_hub'],
     '/heat-pump-owners/': ['heat_pump', 'guide', 'heat_pump_hub'],
     '/tools/contractor-markup-margin-calculator/': ['construction', 'tool', 'markup_margin'],
     '/tools/construction-job-profit-calculator/': ['construction', 'tool', 'job_profit'],

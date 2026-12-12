@@ -14,7 +14,6 @@ const schema = {
   name:book.title,
   alternativeHeadline:book.subtitle,
   author:{'@type':'Person',name:book.author,url:'https://mercerlanepress.com/authors/gareth-fenwick/'},
-  publisher:{'@type':'Organization',name:book.publisher,url:'https://mercerlanepress.com/'},
   description:book.description,
   url:new URL('/books/' + book.slug + '/',Astro.site).href,
   sameAs:book.purchaseUrl
@@ -28,7 +27,8 @@ const schema = {
       <p class="eyebrow">PRACTICAL UK HEAT PUMP GUIDE</p>
       <h1>{book.title}</h1>
       <p class="lede">{book.subtitle}</p>
-      <p>By <a href="/authors/gareth-fenwick/">Gareth Fenwick</a> · Published by Mercer Lane Press</p>
+      <p>By <a href="/authors/gareth-fenwick/">Gareth Fenwick</a> (pen name) · <a href="/about/#editorial">Mercer Lane Press</a></p>
+      <p>Amazon lists the paperback as “Independently published” · <a href="/about/#corrections">Request a correction</a></p>
       <p>{book.description}</p>
       <div class="actions">
         <a class="button" href={book.purchaseUrl}>Buy on Amazon</a>

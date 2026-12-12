@@ -2,13 +2,21 @@
 title: "Underfloor Heating Thermostat Settings Explained"
 description: "Understand room and floor readings, heat-demand symbols, overrides and schedules on UK underfloor heating thermostats without changing installer settings."
 published: 2026-10-23
-updated: 2026-11-13
+updated: 2026-12-12
 summary: "Learn which thermostat number, icon and schedule is actually controlling your underfloor heating."
 order: 2
 related: ["underfloor-heating-not-getting-warm", "should-underfloor-heating-be-on-all-the-time"]
 ---
 
 **The thermostat is a request for heat, not proof that heat is reaching the floor.** This is especially important with wet underfloor heating, where heat-source controls, pumps and manifold zones sit between a room controller and warmth in the room.
+
+## Why does my thermostat keep changing back?
+
+Compare the **target** just before and after the next scheduled change. A temporary hold can expire even while the room is still warming up. Check the end time on the hold and the next programmed target.
+
+For example, suppose you select 21°C at 6:30 pm and the display returns to 18°C at 7 pm. If the hold ended at 7 pm and the evening programme calls for 18°C, the timing explains the change. Check the evening period in your model’s user guide if you want the higher target to last longer. These numbers illustrate a schedule, not recommended settings.
+
+If the target stays at 21°C but the **room reading** remains at 18°C, follow the [room not warming up checklist](/underfloor-heating-owners/underfloor-heating-not-getting-warm/).
 
 ## Five things to identify before changing a setting
 

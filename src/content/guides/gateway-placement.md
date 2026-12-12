@@ -2,6 +2,7 @@
 title: Where Should I Place My 5G Home Internet Gateway?
 description: Compare safe, practical gateway locations to improve the cellular link without overlooking Wi-Fi coverage, heat, power, and cable constraints.
 published: 2026-09-19
+updated: 2026-12-12
 summary: Score several safe locations for cellular reception, Wi-Fi reach, stability, power, and ventilation.
 order: 4
 related: [weak-signal, slow-speeds, keeps-disconnecting]
@@ -44,7 +45,9 @@ Copy this short record for each safe candidate. Use the same test device and met
 | Wi-Fi reach | Whether the rooms you use still have a usable connection. |
 | Longer check | Whether the leading location remains stable during normal use. |
 
-For example, a fictional window location might give a faster short speed test but more dropouts than an interior shelf. Repeat the comparison before choosing; the highest single speed result is not necessarily the best everyday location.
+**Fictional placement log.** On three evenings, the same laptop on Ethernet ran a 20-minute call at each spot. The window shelf gave the fastest download but calls dropped on two evenings. At the interior shelf all three calls finished. For someone who works by video, the interior shelf is the better starting point. Reverse the test order next time to check whether the later time slot explains the difference.
+
+See [T-Mobile’s placement and interference guidance](https://www.t-mobile.com/support/home-internet/t-mobile-gateway/network-speed) for an example of provider advice. Follow the instructions for your own gateway.
 
 ## Understand the tradeoff
 

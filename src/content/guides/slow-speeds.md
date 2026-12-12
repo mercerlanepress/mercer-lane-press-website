@@ -2,6 +2,7 @@
 title: Why Is My 5G Home Internet Slow?
 description: Diagnose slow 5G home internet by separating cellular capacity and signal problems from Wi-Fi, device, and application limits.
 published: 2026-09-19
+updated: 2026-12-12
 summary: Compare devices, locations, Ethernet, and times before deciding that signal—or Wi-Fi—is the cause.
 order: 2
 related: [slow-at-night, weak-signal, gateway-placement]
@@ -21,6 +22,20 @@ Pause large downloads and cloud backups. Choose one reliable device, record its 
 5. **Compare Ethernet where supported.** A wired test removes local Wi-Fi from the path. Strong Ethernet performance with weak distant Wi-Fi directs attention to the home network.
 6. **Compare times.** Repeat the same test in the morning, afternoon, and evening. Consistently slower busy periods may point upstream; see [why service slows at night](/5g-home-internet/slow-at-night/).
 7. **Review cellular metrics and placement.** Use values shown by the provider's official interface, and compare them rather than chasing a universal “perfect” number. Make one small placement change, allow reconnection, then retest.
+
+## Copy this room-to-room speed check
+
+Leave the gateway in place. Use the same laptop, test server and video service throughout. Copy the three lines below into your notes and fill in the time, download speed and what happened to the video. Skip the wired check if unavailable. Speed tests use data.
+
+- Usual room, Wi-Fi — time ___ / ___ Mbps / video ___
+- Beside the gateway, Wi-Fi — time ___ / ___ Mbps / video ___
+- Beside the gateway, Ethernet with Wi-Fi off — time ___ / ___ Mbps / video ___
+
+**Fictional example.** At 2:00 pm the video stalls in the study at 6 Mbps. At 2:05 it plays smoothly beside the gateway at 58 Mbps. At 2:10 it also plays smoothly over Ethernet at 61 Mbps.
+
+Take the laptop back to the study and repeat the first check on Wi-Fi. If the stalls return there, investigate coverage in that room first. If the study now works too, the slowdown may have cleared while you were moving. Repeat when it recurs before spending money.
+
+[T-Mobile’s network speed guide](https://www.t-mobile.com/support/home-internet/t-mobile-gateway/network-speed) explains how distance and obstructions affect Wi-Fi. The figures above are examples, not speed targets.
 
 ## Read the pattern, not one number
 

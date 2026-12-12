@@ -2,7 +2,7 @@
 title: Why Does My 5G Home Internet Keep Disconnecting?
 description: Troubleshoot 5G home internet that keeps disconnecting, dropping out or turning off, with a controlled test sequence for gateway, signal and network causes.
 published: 2026-09-19
-updated: 2026-11-13
+updated: 2026-12-12
 summary: Separate a true internet outage from a gateway, Wi-Fi, or single-device interruption.
 order: 1
 related: [slow-speeds, weak-signal, gateway-placement]
@@ -31,6 +31,14 @@ Record the provider, gateway model and whether you have one combined gateway or 
 - **Verizon:** its [5G Home Modem connection guide](https://www.verizon.com/support/knowledge-base-309019/) distinguishes power, coax and modem-to-router Ethernet checks. Those checks apply to that equipment arrangement; they are not instructions to look for a coax connection on every 5G gateway.
 
 These are manufacturer/provider sources, checked on November 13, 2026. Use your own provider's current model manual if your equipment differs. Keep serial numbers, account details and Wi-Fi passwords out of public support posts.
+
+## How can I test a dropout without Ethernet?
+
+Use two devices on the same home Wi-Fi network. If one is a phone, switch off mobile data for the test so it cannot silently use the cellular network. Keep one device near the gateway and the other where the dropouts happen.
+
+During a dropout, try opening a fresh page on each device. If only the distant device fails, swap their locations for the next test. A failure that follows the location points toward [Wi-Fi coverage and gateway placement](/5g-home-internet/gateway-placement/). A failure that follows one device points toward that device.
+
+If both fail, record whether they stayed connected to Wi-Fi and what the gateway lights showed. Two wireless devices alone cannot distinguish a shared Wi-Fi fault from a provider outage. Restore mobile data after the test.
 
 ## Before changing anything
 

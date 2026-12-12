@@ -19,6 +19,12 @@ function setup(path, initialConsent, query = '', blocked = false, savedCampaign 
 }
 const tool='/tools/contractor-markup-margin-calculator/';
 const target='https://mercerlanepress.com/tools/construction-estimating-system-pro/';
+const hub = setup('/heat-pump-owners/', 'granted');
+hub.click('https://mercerlanepress.com/tools/heat-pump-running-cost-calculator/');
+assert.equal(hub.events.at(-1)[1], 'guide_to_tool');
+hub.click('https://mercerlanepress.com/books/the-new-heat-pump-owners-operating-manual/');
+assert.equal(hub.events.at(-1)[1], 'guide_to_book');
+assert.equal(hub.events.at(-1)[2].destination_id, 'heat_pump_manual');
 const denied=setup(tool,'denied'); denied.click(target); assert.equal(denied.events.length,0);
 denied.change('granted'); assert.equal(denied.events.length,1); assert.equal(denied.events[0][1],'tool_entry');
 denied.change('granted'); assert.equal(denied.events.length,1); denied.click(target); assert.equal(denied.events.at(-1)[1],'tool_to_product');

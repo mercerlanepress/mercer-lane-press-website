@@ -2,6 +2,7 @@
 title: How to Troubleshoot Weak 5G Home Internet Signal
 description: Investigate weak 5G home internet signal with controlled placement tests, useful signal metrics, and clear Wi-Fi comparisons.
 published: 2026-09-19
+updated: 2026-12-12
 summary: Confirm that the cellular link is weak, compare safe placements, and document stability before adding hardware.
 order: 5
 related: [gateway-placement, slow-speeds, keeps-disconnecting]
@@ -13,6 +14,21 @@ A weak cellular reading can limit a 5G gateway, but a weak Wi-Fi icon on a phone
 Use the provider's official gateway interface or app for cellular metrics. Names vary, but gateways may expose measurements of received power, signal quality, or signal-to-noise conditions. Use the provider's interpretation where available. Thresholds vary by network technology and device, so comparisons across locations are often more useful than a universal chart.
 
 Your phone's Wi-Fi bars, meanwhile, describe its local Wi-Fi connection. A phone's own cellular bars do not reliably predict how the home gateway connects because hardware, bands, antennas, and provider configuration can differ.
+
+## Which signal changed?
+
+Copy this short record twice, once in the problem room and once beside the gateway. Leave the gateway where it is. Use the same phone on the same Wi-Fi network with mobile data off for both checks. Restore your usual settings afterward.
+
+- Time and room ___
+- Gateway cellular reading in the provider app ___ (write “not shown” if unavailable)
+- Phone Wi-Fi indicator ___
+- Same task on the phone ___
+
+**Fictional example.** The gateway app shows “Good” during both checks. In the bedroom the phone shows one Wi-Fi bar and a call breaks up. By the gateway it shows full Wi-Fi bars and the call is clear.
+
+Go back to the bedroom. If the problem returns, check Wi-Fi coverage there before moving the gateway. If the call fails in both places, the bars alone cannot tell you why. Try a second device and continue below.
+
+[T-Mobile’s guidance on gateway placement and Wi-Fi range](https://www.t-mobile.com/support/home-internet/t-mobile-gateway/network-speed) explains why a good incoming signal can coexist with poor coverage in another room. Your app may use different labels.
 
 ## A careful weak-signal procedure
 

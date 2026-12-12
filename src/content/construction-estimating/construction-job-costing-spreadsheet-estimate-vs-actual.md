@@ -75,6 +75,8 @@ The calculation is deliberately explicit:
 
 The job incurred **$2,700 more direct cost** than estimated, but the **$1,000 approved increase in revenue** partly offset that movement. This example excludes company overhead, financing, taxes and cash-collection timing; direct gross profit is not the same as net business profit or cash in the bank.
 
+**How much profit did this job make?** Try the free [Construction Job Profit Calculator](/tools/construction-job-profit-calculator/). Enter $35,000 as original revenue and $1,000 as approved changes. Enter the five final costs separately, leaving overhead at zero for this example. Check that gross profit is $6,300 before trying your own figures. The calculator does not save a job ledger.
+
 The next step is to look behind the three nonzero variances, not merely copy the final numbers into the next estimate. Check the material quantity build-up (**E**), actual labour hours and access (**P**), and whether the change was documented and approved (**C**). Preserve the original estimate and a separate log of approved changes so the comparison remains auditable.
 
 ## Forecast the finished job before all the bills arrive
@@ -227,9 +229,7 @@ That means the same system that held the scope, takeoff, labour and quotations c
 - lessons learned;
 - useful cost-history notes for future estimating.
 
-## Choose a quick profit check or ongoing Excel job control
-
-For a one-off check, use the free [Construction Job Profit Calculator](/tools/construction-job-profit-calculator/). Enter your revenue, direct costs and overhead allocation to compare gross profit with contribution after overhead. It runs in your browser; it does not retain a job-cost ledger or track individual transactions.
+## When you need ongoing Excel job control
 
 For ongoing records, the paid [Construction Estimating & Job Costing Toolkit PRO](/tools/construction-estimating-system-pro/) v3.2 includes two core Microsoft Excel desktop workbooks. Use **Estimate & Quote Builder** for a job-specific estimate and customer proposal, then use **Job Cost & Profit Control** as the business master for accepted jobs, actual costs, remaining-cost forecasts and lessons for future estimates.
 

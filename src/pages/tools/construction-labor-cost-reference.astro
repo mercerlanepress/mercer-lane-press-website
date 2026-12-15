@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CostChart from '../../components/CostChart.astro';
+import data from '../../data/cost-reference.json';
+import '../../styles/cost-reference.css';
+const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+---
+<BaseLayout title="Construction Labor Costs: From Hourly Wages to a Crew Estimate" description="Compare five US building construction occupations using BLS wages. Work through a two-person crew estimate with payroll costs and download the figures.">
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Tools',href:'/tools/'},{name:'Construction labor costs'}]}/>
+  <article class="wrap study">
+    <header class="page-head">
+      <p class="eyebrow">US COST REFERENCE · 2025 DATA · DECEMBER 15, 2026</p>
+      <h1>Construction Labor Costs: From Hourly Wages to a Crew Estimate</h1>
+      <p class="lede">One carpenter and one construction laborer working eight hours each cost $420.56 in wages at 2025 US industry medians. An illustrative 25% allowance for employer costs brings that day to $525.70.</p>
+      <p>That is 16 person-hours in one eight-hour day. Counting only eight person-hours would leave half the crew time out of the estimate.</p>
+      <a href="/downloads/construction-labor-cost-reference.csv" download>Download the wage and cost table (CSV)</a> · <a href="#crew">See the crew calculation</a>
+    </header>
+    <CostChart title="Median hourly wages in US building construction" rows={data.wages.map(r=>({label:r.role,amount:r.median}))} note="Five selected occupations, 2025. Bars start at $0. Source: US Bureau of Labor Statistics, NAICS 236."/>
+    <h2>Hourly wages and straight-time costs</h2>
+    <p>The median is the midpoint of the wage distribution. The mean is the arithmetic average. The last two columns multiply the median by paid hours. They exclude overtime and additional employer costs.</p>
+    <div class="sheet" role="region" aria-label="Wages and extended labor costs" tabindex="0">
+      <table><thead><tr><th>Occupation</th><th>Median/hr</th><th>Mean/hr</th><th>8 hours</th><th>40 hours</th></tr></thead>
+      <tbody>{data.wages.map(r=><tr><th scope="row">{r.role}</th><td>{usd(r.median)}</td><td>{usd(r.mean)}</td><td>{usd(r.median*8)}</td><td>{usd(r.median*40)}</td></tr>)}</tbody></table>
+    </div>
+    <h2 id="crew">Build a two-person crew estimate</h2>
+    <ol>
+      <li>Carpenter at $29.60 × 8 hours = $236.80.</li>
+      <li>Laborer at $22.97 × 8 hours = $183.76.</li>
+      <li>Combined wages of $420.56 × 25% = $105.14 in assumed additional employer costs.</li>
+      <li>Adding the two amounts gives $525.70 for one day or $2,628.50 for five identical days.</li>
+    </ol>
+    <p>At 15% instead of 25%, the same week costs $2,418.22. At 35% it costs $2,838.78. The difference between those two scenarios is $420.56, a full day of base wages.</p>
+    <h2>How much could one lost hour cost?</h2>
+    <p>If both workers wait an extra hour for a delivery at straight time, the additional cost at the 25% assumption is ($29.60 + $22.97) × 1.25 = $65.71 rounded. If the delay fits inside already budgeted time, check whether it actually adds paid hours before adding a cost.</p>
+    <h2>From labor cost to selling price</h2>
+    <p>Suppose the five-day job also needs $1,200 of materials and $400 of allocated overhead. Total cost is $4,228.50. For a hypothetical 20% margin after overhead, divide by 0.80 to get $5,285.63 rounded. Multiplying cost by 1.20 would give $5,074.20 and a margin of just 16.67%.</p>
+    <p><a class="button" href="/tools/construction-job-profit-calculator/">Check a job in the free calculator</a></p>
+    <p>Enter $2,628.50 for labor. If company overhead already includes the same employer costs, remove the duplication. For a quote and subsequent cost tracking, <a href="/tools/construction-estimating-system-pro/">compare the two Toolkit PRO workbooks</a>.</p>
+    <h2>When to replace these numbers</h2>
+    <p>These national benchmarks cover construction of buildings (NAICS 236). Specialty trade contractors and heavy civil work have different industry classifications. Some hourly equivalents are derived from salaries. These figures cannot establish local pay, prevailing wages or a contractor’s billing rate.</p>
+    <p>Use actual pay records, project wage requirements, applicable overtime, payroll taxes, insurance and benefits for a live estimate. The 15%, 25% and 35% allowances are invented sensitivity tests. They are neither BLS estimates nor recommended rates.</p>
+    <footer class="source"><p>Source: <a href="https://www.bls.gov/iag/tgs/iag236.htm">US Bureau of Labor Statistics, Construction of Buildings, wages by occupation</a>, 2025 OEWS hourly medians and means retrieved December 15, 2026. The supervisor label is shortened. Extensions and scenarios by Mercer Lane Press.</p>
+    <p>Suggested citation: Mercer Lane Press (2026), <a href="/tools/construction-labor-cost-reference/">Construction Labor Costs</a>, 2025 data edition. <a href="/downloads/construction-labor-cost-reference.csv" download>Download all five rows (CSV)</a>.</p></footer>
+  </article>
+</BaseLayout>

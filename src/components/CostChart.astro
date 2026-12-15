@@ -1,0 +1,22 @@
+---
+interface Props { title:string; rows:{label:string; amount:number}[]; note:string }
+const {title,rows,note}=Astro.props;
+const max=Math.max(...rows.map(row=>row.amount));
+---
+<figure>
+  <figcaption>{title}</figcaption>
+  {rows.map(({label,amount})=><div class="item">
+    <div class="label"><span>{label}</span><strong>{amount.toLocaleString('en-US',{style:'currency',currency:'USD'})}</strong></div>
+    <div class="track" aria-hidden="true"><div style={{width:100*amount/max+'%'}}></div></div>
+  </div>)}
+  <small>{note}</small>
+</figure>
+<style>
+  figure{margin:2rem 0;background:var(--paper);padding:clamp(1rem,4vw,2rem);border-top:4px solid var(--cyan);break-inside:avoid}
+  figcaption{font: bold 1.4rem var(--serif);color:var(--navy)}
+  .label{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;line-height:1.35}
+  strong{font-variant-numeric:tabular-nums}
+  .item{margin:1rem 0}
+  .track{background:var(--line);margin-top:.4rem}
+  .track div{height:.7rem;background:var(--cyan);print-color-adjust:exact}
+</style>

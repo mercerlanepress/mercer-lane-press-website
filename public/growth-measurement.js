@@ -1,6 +1,8 @@
 // Consent-gated funnel counts. Never read form fields, link text or arbitrary URL parameters.
 (() => {
   const routes = {
+    '/tools/us-heat-pump-running-cost-by-state/': ['heat_pump', 'tool', 'us_heat_rates'],
+    '/tools/construction-labor-cost-reference/': ['construction', 'tool', 'us_labor_costs'],
     '/5g-home-internet/': ['5g-home-internet', 'guide', '5g_hub'],
     '/underfloor-heating-owners/': ['underfloor-heating-owners', 'guide', 'underfloor_hub'],
     '/heat-pump-owners/': ['heat_pump', 'guide', 'heat_pump_hub'],
@@ -161,6 +163,10 @@
     if (!link || !consent()) return;
     let url;
     try { url = new URL(link.href, location.href); } catch { return; }
+    if (url.origin === location.origin && (
+      (current[2] === 'us_heat_rates' && url.pathname === '/downloads/us-heat-pump-running-cost-by-state.csv') ||
+      (current[2] === 'us_labor_costs' && url.pathname === '/downloads/construction-labor-cost-reference.csv')
+    )) send('reference_csv_click');
     const destination = url.origin === location.origin ? classifyRoute(url.pathname) : null;
     if (destination?.[1] === 'product' && current[1] === 'tool') send('tool_to_product', {destination_id: destination[2]});
     if (destination?.[1] === 'book' && current[1] === 'tool') send('tool_to_book', {destination_id: destination[2]});

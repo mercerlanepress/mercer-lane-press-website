@@ -2,6 +2,7 @@
 title: "LM Studio Setup on Windows: Download, Load and Test a Model"
 description: "Set up LM Studio on Windows, download and load a local model, then check its answers and offline operation with a repeatable first-chat test."
 published: 2026-09-23
+updated: 2026-12-15
 summary: "Use one desktop application, one modest model, and one repeatable task. Download, load, test, verify, and record what worked before exploring advanced settings."
 order: 2
 related:
@@ -23,6 +24,14 @@ related:
 | Verify | The downloaded model works in your offline test and you understand the privacy boundary. |
 
 Use the steps below for a first baseline. The [official LM Studio getting-started guide](https://lmstudio.ai/docs/app/basics) covers the current interface.
+
+## A first chat with a checkable answer
+
+Paste this fictional note into a new chat with your local model selected.
+
+> Order 417 arrived on Tuesday. One of the four boxes was damaged. Jo will send a photo on Friday. List the order number, the number of damaged boxes and the next action. Use only the note.
+
+Look for **417**, **one damaged box** and **Jo to send a photo on Friday**. A promised refund would be invented. If the reply appears but gets the facts wrong, the model ran. Save that example to compare with another model. If no reply appears, check whether the model loaded before changing the prompt.
 
 ## Before you install anything
 

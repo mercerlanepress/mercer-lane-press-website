@@ -2,6 +2,7 @@
 title: "Home Assistant Matter Commissioning Troubleshooting: A Layer-by-Layer Checklist"
 description: "Troubleshoot Matter commissioning in Home Assistant without random resets by separating the device, transport, local discovery, controller or fabric, and automation layers."
 published: 2026-09-23
+updated: 2026-12-15
 summary: "Define the exact symptom, preserve evidence, identify the transport, check local reachability and controller state, and change one layer at a time before destructive resets."
 order: 2
 related:
@@ -49,6 +50,8 @@ Do not perform mains electrical work simply to diagnose a smart-home integration
 For in-wall or fixed equipment, follow the manufacturer's procedure and use a qualified person where required.
 
 ## 3. Identify the transport
+
+If the box says “Matter” but you cannot tell which network the device needs, [compare Matter over Wi-Fi and Thread](/home-assistant-matter-thread/matter-over-wifi-vs-thread/) before changing router settings.
 
 Read the actual product documentation.
 

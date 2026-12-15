@@ -6,13 +6,42 @@ import GuideCard from '../../components/GuideCard.astro';
 
 const guides = (await getCollection('powerAutomateGuides')).sort((a,b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Microsoft Power Automate Office Workflow Guides" description="Practical Microsoft Power Automate guides for Outlook, SharePoint, Forms, Excel, Teams, approvals, reminders, troubleshooting, reruns, and maintainable office workflows.">
+<BaseLayout title="5 Power Automate Examples for Microsoft 365 Offices" description="Try five Power Automate examples for Outlook, Forms, SharePoint, Excel and reminders. See what starts each flow and how to check the result.">
   <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Power Automate'}]}/>
   <header class="page-head wrap">
     <p class="eyebrow">MICROSOFT 365 OFFICE AUTOMATION</p>
-    <h1>Power Automate Office Workflow Guides</h1>
-    <p class="lede">Build the smallest useful flow, test the business result, diagnose the first failure with run history, and design reruns and handover before other people depend on the automation.</p>
+    <h1>5 Power Automate examples for everyday office tasks</h1>
+    <p class="lede">Choose a task, run it with sample data and check what changed. Each example links to a step-by-step guide.</p>
   </header>
+
+  <section class="section" aria-labelledby="workflow-examples">
+    <div class="wrap">
+      <h2 id="workflow-examples">What should your flow do?</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3><a href="/power-automate/save-outlook-attachments-to-sharepoint/">Save an emailed invoice</a></h3>
+          <p>When an Outlook message arrives, save its PDF to SharePoint. Send a test email with a PDF and a signature logo. Open the saved invoice and check that the logo stayed out of the folder.</p>
+        </article>
+        <article class="card">
+          <h3><a href="/power-automate/forms-to-sharepoint-request-tracker/">Log a new request</a></h3>
+          <p>When someone submits a Microsoft Form, create a SharePoint list item. Check that the reference in the confirmation matches the new item.</p>
+        </article>
+        <article class="card">
+          <h3><a href="/power-automate/overdue-reminders-power-automate/">Remind the owner of overdue work</a></h3>
+          <p>Each morning, find open tasks past their due date. Test with two tasks due yesterday, one open and one closed. Only the open task should generate a reminder.</p>
+        </article>
+        <article class="card">
+          <h3><a href="/power-automate/process-excel-rows-without-duplicates/">Process Excel rows once</a></h3>
+          <p>Run a flow on a table of orders. Use the order ID to check for an existing record. Run the same two rows again and confirm the destination still has just two orders.</p>
+        </article>
+        <article class="card">
+          <h3><a href="/power-automate/forms-to-sharepoint-request-tracker/">Confirm receipt of a request</a></h3>
+          <p>After SharePoint creates the item, email its reference to the requester. In a test copy, check that a failed save cannot send a success message.</p>
+        </article>
+      </div>
+      <p>Unexpected result? <a href="/power-automate/diagnose-failed-power-automate-flow/">Find the first failed or incorrect step in run history</a> before you run the flow again.</p>
+    </div>
+  </section>
 
   <section class="section section-tint">
     <div class="wrap">

@@ -2,7 +2,7 @@
 title: Why Does 5G Home Internet Slow Down at Night?
 description: Test whether evening 5G home internet slowdowns are caused by provider congestion, local household demand, Wi-Fi, or one application.
 published: 2026-09-19
-updated: 2026-11-13
+updated: 2026-12-15
 summary: Use matched daytime and evening tests to distinguish network congestion from activity inside the home.
 order: 3
 related: [slow-speeds, keeps-disconnecting, weak-signal]
@@ -19,6 +19,21 @@ Repeated evening slowdowns often point to heavier demand, but that demand may be
 | The connection disappears completely | A dropout: follow the [disconnecting guide](/5g-home-internet/keeps-disconnecting/). |
 
 Keep the same test device, service and connection method for each comparison. A single speed result cannot establish the cause.
+
+## A two-evening test you can copy
+
+Use the same device and test server for each row. Record a task you actually care about, such as joining a video call. Leave a blank if you cannot make a comparison.
+
+| Time | Connection | Download / upload (Mbps) | Task result | Other traffic |
+| --- | --- | --- | --- | --- |
+| Daytime baseline | | | | |
+| Evening 1, usual use | | | | |
+| Evening 1, optional downloads paused | | | | |
+| Evening 2, same time | | | | |
+
+**Example support note:** “On both evenings the picture froze at 8 pm on Ethernet. Pausing our backup made no difference. At noon the same laptop handled the call normally. Can you check service conditions in my area at those times?”
+
+If the evening result changes when you move closer to the gateway, repeat the test in both rooms before reporting a provider fault. The [gateway placement comparison](/5g-home-internet/gateway-placement/) helps separate room coverage from the cellular connection.
 
 ## Why time of day matters
 

@@ -45,6 +45,7 @@ export const GET: APIRoute = async () => {
   const paths = [
     '/tools/landscape-bid-readiness-checklist/',
     '/tools/landscape-estimating-job-costing-system/',
+    '/tools/construction-labor-cost-reference/', '/tools/us-heat-pump-running-cost-by-state/',
     '/tools/heat-pump-running-cost-calculator/',
     '/tools/fleet-maintenance-due-calculator/', '/tools/small-fleet-maintenance-system/',
     '/tools/family-admin-reset-planner/', '/tools/family-admin-operating-system/', '/books/stop-drowning-in-family-admin/', '/family-admin/',

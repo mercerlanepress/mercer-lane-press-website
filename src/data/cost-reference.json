@@ -1,0 +1,286 @@
+{
+  "electricity": [
+    {
+      "state": "Alabama",
+      "rate": 16.09,
+      "prior": 15.18
+    },
+    {
+      "state": "Alaska",
+      "rate": 26.11,
+      "prior": 24.82
+    },
+    {
+      "state": "Arizona",
+      "rate": 15.26,
+      "prior": 14.91
+    },
+    {
+      "state": "Arkansas",
+      "rate": 12.87,
+      "prior": 12.32
+    },
+    {
+      "state": "California",
+      "rate": 31.35,
+      "prior": 31.97
+    },
+    {
+      "state": "Colorado",
+      "rate": 15.69,
+      "prior": 14.92
+    },
+    {
+      "state": "Connecticut",
+      "rate": 29.31,
+      "prior": 28.75
+    },
+    {
+      "state": "Delaware",
+      "rate": 17.15,
+      "prior": 16.57
+    },
+    {
+      "state": "District of Columbia",
+      "rate": 21.92,
+      "prior": 17.71
+    },
+    {
+      "state": "Florida",
+      "rate": 15.21,
+      "prior": 14.14
+    },
+    {
+      "state": "Georgia",
+      "rate": 14.74,
+      "prior": 14.08
+    },
+    {
+      "state": "Hawaii",
+      "rate": 40.4,
+      "prior": 42.86
+    },
+    {
+      "state": "Idaho",
+      "rate": 11.83,
+      "prior": 11.52
+    },
+    {
+      "state": "Illinois",
+      "rate": 17.67,
+      "prior": 15.87
+    },
+    {
+      "state": "Indiana",
+      "rate": 15.96,
+      "prior": 14.77
+    },
+    {
+      "state": "Iowa",
+      "rate": 13.62,
+      "prior": 13.4
+    },
+    {
+      "state": "Kansas",
+      "rate": 14.44,
+      "prior": 14.15
+    },
+    {
+      "state": "Kentucky",
+      "rate": 13.13,
+      "prior": 12.79
+    },
+    {
+      "state": "Louisiana",
+      "rate": 12.52,
+      "prior": 11.73
+    },
+    {
+      "state": "Maine",
+      "rate": 27.69,
+      "prior": 24.29
+    },
+    {
+      "state": "Maryland",
+      "rate": 19.53,
+      "prior": 17.86
+    },
+    {
+      "state": "Massachusetts",
+      "rate": 30.41,
+      "prior": 29.35
+    },
+    {
+      "state": "Michigan",
+      "rate": 20.03,
+      "prior": 19.3
+    },
+    {
+      "state": "Minnesota",
+      "rate": 15.83,
+      "prior": 15.45
+    },
+    {
+      "state": "Mississippi",
+      "rate": 14.03,
+      "prior": 13.39
+    },
+    {
+      "state": "Missouri",
+      "rate": 13.3,
+      "prior": 12.91
+    },
+    {
+      "state": "Montana",
+      "rate": 12.99,
+      "prior": 12.66
+    },
+    {
+      "state": "Nebraska",
+      "rate": 12.05,
+      "prior": 11.53
+    },
+    {
+      "state": "Nevada",
+      "rate": 13.26,
+      "prior": 15
+    },
+    {
+      "state": "New Hampshire",
+      "rate": 24.53,
+      "prior": 23.4
+    },
+    {
+      "state": "New Jersey",
+      "rate": 22.48,
+      "prior": 19.34
+    },
+    {
+      "state": "New Mexico",
+      "rate": 14.85,
+      "prior": 14.2
+    },
+    {
+      "state": "New York",
+      "rate": 26.39,
+      "prior": 24.43
+    },
+    {
+      "state": "North Carolina",
+      "rate": 14,
+      "prior": 14.13
+    },
+    {
+      "state": "North Dakota",
+      "rate": 11.82,
+      "prior": 11.51
+    },
+    {
+      "state": "Ohio",
+      "rate": 16.9,
+      "prior": 15.99
+    },
+    {
+      "state": "Oklahoma",
+      "rate": 13.21,
+      "prior": 12.24
+    },
+    {
+      "state": "Oregon",
+      "rate": 15.46,
+      "prior": 14.7
+    },
+    {
+      "state": "Pennsylvania",
+      "rate": 19.29,
+      "prior": 17.77
+    },
+    {
+      "state": "Rhode Island",
+      "rate": 29.48,
+      "prior": 28.65
+    },
+    {
+      "state": "South Carolina",
+      "rate": 15.12,
+      "prior": 14.23
+    },
+    {
+      "state": "South Dakota",
+      "rate": 13.32,
+      "prior": 12.86
+    },
+    {
+      "state": "Tennessee",
+      "rate": 13.22,
+      "prior": 12.42
+    },
+    {
+      "state": "Texas",
+      "rate": 15.4,
+      "prior": 14.94
+    },
+    {
+      "state": "Utah",
+      "rate": 13.02,
+      "prior": 12.22
+    },
+    {
+      "state": "Vermont",
+      "rate": 22.79,
+      "prior": 21.9
+    },
+    {
+      "state": "Virginia",
+      "rate": 15.28,
+      "prior": 14.41
+    },
+    {
+      "state": "Washington",
+      "rate": 13.17,
+      "prior": 11.9
+    },
+    {
+      "state": "West Virginia",
+      "rate": 15.39,
+      "prior": 15.07
+    },
+    {
+      "state": "Wisconsin",
+      "rate": 18.08,
+      "prior": 17.18
+    },
+    {
+      "state": "Wyoming",
+      "rate": 13.37,
+      "prior": 12.47
+    }
+  ],
+  "wages": [
+    {
+      "role": "Construction laborers",
+      "median": 22.97,
+      "mean": 25.08
+    },
+    {
+      "role": "Carpenters",
+      "median": 29.6,
+      "mean": 32
+    },
+    {
+      "role": "First-line supervisors of construction trades and extraction workers",
+      "median": 38.25,
+      "mean": 41.05
+    },
+    {
+      "role": "Cost estimators",
+      "median": 40.68,
+      "mean": 44.83
+    },
+    {
+      "role": "Construction managers",
+      "median": 53.23,
+      "mean": 59.07
+    }
+  ]
+}

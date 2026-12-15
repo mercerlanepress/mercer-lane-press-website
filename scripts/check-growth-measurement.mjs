@@ -214,3 +214,14 @@ console.log('AI referral tests passed: consent, internal carryover, revocation, 
 
 assert.equal(onwardAi.events.filter(e=>e[1]==='ai_referred_entry').length,0);
 assert.ok(setup(tool,'granted','?utm_source=__proto__').events.every(e=>!e[2].ai_source));
+for (const slug of ['us-heat-pump-running-cost-by-state', 'construction-labor-cost-reference']) {
+  const page='/tools/'+slug+'/';
+  const csv='https://mercerlanepress.com/downloads/'+slug+'.csv';
+  const off=setup(page,'denied');
+  off.click(csv);
+  assert.equal(off.events.length,0);
+  const on=setup(page,'granted');
+  on.click(csv+'?private=example');
+  assert.equal(on.events.at(-1)[1],'reference_csv_click');
+  assert.ok(!JSON.stringify(on.events).includes('private=example'));
+}

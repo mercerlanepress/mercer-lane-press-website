@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CostChart from '../../components/CostChart.astro';
+import data from '../../data/cost-reference.json';
+import '../../styles/cost-reference.css';
+const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+---
+<BaseLayout title="Heat Pump Running Cost by State: US Calculator" description="Compare 2025 residential electricity prices across 50 states and DC, estimate heating costs at your own rate and download the 2024–25 comparison.">
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Tools',href:'/tools/'},{name:'US heat pump costs'}]}/>
+  <article class="wrap study">
+    <header class="page-head">
+      <p class="eyebrow">US COST REFERENCE · 2025 DATA · DECEMBER 15, 2026</p>
+      <h1>Heat Pump Running Cost by State: US Calculator</h1>
+      <p class="lede">At 4,000 kWh of electricity a year, the same heat pump use would cost $472.80 in North Dakota and $1,616 in Hawaii. The $1,143.20 gap comes entirely from electricity prices.</p>
+      <p>Actual homes need different amounts of heat. A home in a colder state can spend more even when its electricity is cheaper.</p>
+      <a href="#estimate">Estimate your cost</a> · <a href="#states">See all states</a> · <a href="/downloads/us-heat-pump-running-cost-by-state.csv" download>Download CSV</a>
+    </header>
+    <h2 id="estimate">What would you pay?</h2>
+    <p>Choose a state to load its 2025 residential average. For a closer estimate, replace that price with the variable rate on your bill. Enter 15 for 15¢ per kWh.</p>
+    <div class="model" id="us-energy">
+      <div class="fields">
+        <label>State or district<select id="state-price">{data.electricity.map(r=><option value={r.rate.toFixed(2)} selected={r.state==='Texas'}>{r.state}</option>)}</select></label>
+        <label>Electricity price (¢/kWh)<input type="number" id="us-rate" value="15.40" min="0" step="any" /></label>
+        <label>Energy reading<select id="basis"><option value="heat">Useful heat delivered</option><option value="electric">Electricity consumed</option></select></label>
+        <label>Annual energy (kWh)<input type="number" id="annual-use" min="0" step="any" value="12000" /></label>
+        <label id="cop-field">Seasonal efficiency (COP)<input type="number" id="us-cop" min="0.01" step="any" value="3" /></label>
+      </div>
+      <output id="us-result" aria-live="polite">Texas example at 15.40¢ per kWh · 4,000 kWh of electricity · $616 per year</output>
+      <noscript>For a custom result, enable JavaScript or use the formula below.</noscript>
+    </div>
+    <p>If your monitor reports electricity consumed, choose that option and enter the electrical reading directly. If it reports heat delivered, divide that heat by seasonal coefficient of performance (COP) to estimate electricity use. Multiply electricity by cents per kWh and divide by 100 for dollars.</p>
+    <p>For example, 12,000 kWh of heat at COP 3 takes 4,000 kWh of electricity. At the Texas rate, changing COP from 2 to 4 changes the annual estimate from $924 to $462. The monthly average spreads annual cost evenly across twelve months. Winter bills can be higher.</p>
+    <CostChart title="Annual cost for the same 4,000 kWh of electricity" rows={['North Dakota','Texas','Illinois','New York','California','Hawaii'].map(label=>({label,amount:data.electricity.find(r=>r.state===label)!.rate*40}))} note="Selected states from lowest to highest price within this sample. Bars start at $0. Source: EIA 2025 residential prices."/>
+    <h2 id="states">How prices changed across all 50 states and DC</h2>
+    <p>Residential prices rose in 46 states and DC. California, Hawaii, Nevada and North Carolina recorded declines. At fixed usage, Maine had the largest state increase ($136) and Hawaii the largest decrease ($98.40). DC rose by $168.40.</p>
+    <p>Annual costs assume 12,000 kWh of useful heat at COP 3. Change compares 2025 with 2024 using the same electricity consumption. Scroll the table for every state.</p>
+    <div class="sheet" role="region" aria-label="State electricity prices and modeled heating costs" tabindex="0">
+      <table><thead><tr><th>State or district</th><th>2024 ¢/kWh</th><th>2025 ¢/kWh</th><th>2025 cost</th><th>Change</th></tr></thead>
+      <tbody>{data.electricity.map(r=><tr><th scope="row">{r.state}</th><td>{r.prior.toFixed(2)}</td><td>{r.rate.toFixed(2)}</td><td>{usd(r.rate*40)}</td><td>{usd((r.rate-r.prior)*40)}</td></tr>)}</tbody></table>
+    </div>
+    <p><a href="/downloads/us-heat-pump-running-cost-by-state.csv" download>Download 51 rows with COP 2, 3 and 4 scenarios (CSV)</a></p>
+    <h2>What the comparison leaves out</h2>
+    <p>These scenarios isolate price. They do not predict local climate, home size, insulation, backup heating, hot water or cooling. State averages blend customers and rate plans. The calculation adds no separate fixed fees. For time-of-use plans, calculate each rate period separately using its own consumption and add the results.</p>
+    <p><a href="/heat-pump-owners/heat-pump-high-electricity-use-checks/">Investigate a high reading</a> · <a href="/tools/heat-pump-running-cost-calculator/">Use the UK calculator</a> · <a href="/books/the-new-heat-pump-owners-operating-manual/">Preview the owner’s manual</a></p>
+    <footer class="source"><p>Source: <a href="https://www.eia.gov/electricity/Annual/table.php?t=epa_02_10.html">US Energy Information Administration, Electric Power Annual, Table 2.10</a>, final residential prices for 2024 and 2025. Retrieved December 15, 2026. Annual cost scenarios and chart by Mercer Lane Press.</p>
+    <p>Suggested citation: Mercer Lane Press (2026), <a href="/tools/us-heat-pump-running-cost-by-state/">Heat Pump Running Cost by State</a>, 2025 data edition.</p></footer>
+  </article>
+</BaseLayout>
+<script>
+  const byId=(id:string)=>document.getElementById(id) as HTMLInputElement;
+  const state=byId('state-price'), rate=byId('us-rate'), basis=byId('basis'), use=byId('annual-use'), cop=byId('us-cop');
+  const result=byId('us-result');
+  function update() {
+    const heat=basis.value==='heat';
+    byId('cop-field').hidden=!heat;
+    cop.disabled=!heat;
+    const kwh=use.valueAsNumber/(heat?cop.valueAsNumber:1);
+    const total=kwh*rate.valueAsNumber/100;
+    if (![use,rate,...(heat?[cop]:[])].every(el=>el.value!==''&&el.validity.valid) || !Number.isFinite(total)) {
+      result.textContent='Enter nonnegative energy and price values and a positive COP for heat delivered.';
+      return;
+    }
+    const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+    result.textContent=(Number(state.value)===rate.valueAsNumber?'State average':'Custom rate')+' · '+kwh.toLocaleString('en-US',{maximumFractionDigits:2})+' kWh of electricity · '+dollars.format(total)+' per year · '+dollars.format(total/12)+' per month on average';
+  }
+  state.addEventListener('change',()=>{rate.value=state.value;update()});
+  for(const input of [rate,use,cop,basis]) input.addEventListener('input',update);
+  update();
+</script>

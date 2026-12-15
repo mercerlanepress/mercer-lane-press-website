@@ -1,0 +1,17 @@
+.study {max-width:810px;margin:0 auto;padding-bottom:3rem;overflow-wrap:anywhere}
+.study h2 {font-size:clamp(1.5rem,4vw,2rem);margin-top:2.5rem}
+.study .sheet {overflow:auto;border:1px solid var(--line);max-height:34rem}
+.study table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.96rem}
+.study th,.study td {padding:.65rem;text-align:right;white-space:nowrap}
+.study th:first-child {text-align:left;white-space:normal;min-width:9rem}
+.study thead th {background:var(--navy);color:white;position:sticky;top:0}
+.study tbody tr:nth-child(even){background:var(--paper)}
+.study .model {background:var(--paper);padding:1.25rem;display:grid;gap:1rem}
+.study .fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.study label {font-weight:650;display:block}
+.study input,.study select {display:block;width:100%;min-width:0;font:inherit;font-weight:400;padding:.55rem;background:white;color:var(--ink);border:1px solid var(--muted);border-radius:.25rem}
+.study output {display:block;font-size:1.15rem;font-weight:bold;color:var(--navy);line-height:1.5}
+.study .source {border-top:1px solid var(--line);padding-top:1rem;font-size:.95rem}
+@media print {.study .sheet{max-height:none;overflow:visible}.study thead th{position:static}.study tr{break-inside:avoid}}
+
+.study [hidden]{display:none}

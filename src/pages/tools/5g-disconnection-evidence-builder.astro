@@ -126,6 +126,10 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
   const choices={wifi:checks,wired:checks,gateway:['Not observed','Normal indicators','No signal shown','Warning shown','Restarting','No power shown','Other or unclear'],recovery:['Unknown','Without a restart','After reconnecting Wi-Fi','After restarting the gateway','After provider action','Other']};
   const clean=s=>typeof s==='string' && s.length<=60 && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(s);
   const start=r=>Date.parse(r.at+':00Z')/60000;
+  function endedAt(now,minutes){
+    const iso=new Date((start({at:now})-minutes)*60000).toISOString();
+    return [iso.slice(0,10),iso.slice(11,16)];
+  }
   function validate(data,now){
     if(data?.version!==1 || !clean(data.provider) || !clean(data.model) || !Array.isArray(data.items) || data.items.length>200) throw Error('Use a saved log from this tool with up to 200 entries.');
     let end=0;
@@ -236,7 +240,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
   for(const id of profiles) el(id).oninput=message;
   el('now').onclick=()=>{if(!el('minutes').value || !el('minutes').reportValidity()){say('problem','Enter the duration first.');return}
     say('problem','');
-    const s=new Date((start({at:local()})-el('minutes').valueAsNumber)*60000).toISOString();el('day').value=s.slice(0,10);el('time').value=s.slice(11)};
+    [el('day').value,el('time').value]=endedAt(local(),el('minutes').valueAsNumber);
+  };
   el('cancel').onclick=reset;
   form.onsubmit=e=>{
     e.preventDefault();

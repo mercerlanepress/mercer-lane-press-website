@@ -1,6 +1,7 @@
 // Consent-gated funnel counts. Never read form fields, link text or arbitrary URL parameters.
 (() => {
   const routes = {
+    '/tools/5g-disconnection-evidence-builder/': ['5g-home-internet', 'tool', 'dropout_log'],
     '/tools/housekeeping-workload-balancer/': ['hotel-housekeeping-supervision', 'tool', 'room_board'],
     '/tools/heat-pump-bill-increase-analyser/': ['heat_pump', 'tool', 'heat_bill'],
     '/tools/us-heat-pump-running-cost-by-state/': ['heat_pump', 'tool', 'us_heat_rates'],
@@ -155,6 +156,15 @@
     }
   });
   // A valid explicit calculation, never the prefilled example or each keystroke.
+  if (current[2] === 'dropout_log') {
+    document.addEventListener('dropout-added', () => send('dropout_logged'));
+    document.addEventListener('click', event => {
+      if (event.target.id === 'save') send('dropout_save_click');
+      if (event.target.id === 'copy') send('dropout_copy_click');
+      if (event.target.id === 'csv') send('dropout_csv_click');
+      if (event.target.id === 'print') send('dropout_print_click');
+    });
+  }
   if (current[2] === 'room_board') {
     document.addEventListener('room-board-reviewed', () => send('room_board_reviewed'));
     document.addEventListener('room-board-adjusted', () => send('room_board_adjusted'));

@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Heat Pump Bill Increase Analyser | Compare Two Periods" description="Compare two UK heat pump electricity bills. Separate changes in billing days, daily kWh and unit price, then print or download your breakdown." sensitiveTool={true}>
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Tools',href:'/tools/'},{name:'Heat pump bill comparison'}]}/>
+  <article class="wrap bill">
+    <header>
+      <p class="eyebrow">UK HOME ENERGY · FREE TOOL</p>
+      <h1>Why did my heat pump bill change?</h1>
+      <p class="lede">Compare two periods to see what changed in pounds and pence. A longer bill can cost more even when you use less electricity each day.</p>
+    </header>
+    <noscript>Enable JavaScript to compare your figures, or use the calculation below.</noscript>
+    <div class="panels">
+      <form id="compare" autocomplete="off">
+        <h2>Electricity readings</h2>
+        <p>Use the same meter for both periods. Enter electricity consumed, not heat delivered or a cumulative meter reading.</p>
+        <div class="pair">
+          {['Previous','Current'].map((period,i) => (
+            <fieldset>
+              <legend>{period}</legend>
+              <label>Days<input type="number" min="1" max="366" step="1" required value="30"/></label>
+              <label>Usage (kWh)<input type="number" min="0" max="1000000" step="any" required value={i ? '600':'400'}/></label>
+              <label>Rate (p/kWh)<input type="number" min="0" max="1000" step="any" required value={i ? '28':'24'}/></label>
+            </fieldset>
+          ))}
+        </div>
+        <p class="small">For multiple rates, divide the energy charge in pence by kWh used. Exclude standing charges. Use the same VAT basis both times.</p>
+        <div class="actions"><button class="button" type="submit">Compare periods</button><button class="button button-secondary" type="reset">Reset example</button></div>
+        <p class="small">Your figures stay on this page. Save a CSV before leaving if you want a record.</p>
+      </form>
+      <section class="summary" aria-label="Cost breakdown">
+        <p id="status" role="status" class="eyebrow">Worked example</p>
+        <div id="result">
+          <h2 id="change"></h2>
+          <p id="totals"></p>
+          <p id="daily"></p>
+          <p id="reason"></p>
+          <div id="bars"></div>
+          <p id="note" class="small"></p>
+          <div class="actions"><button class="button" id="export" type="button">Download CSV</button><button class="button button-secondary" id="print" type="button">Print report</button></div>
+        </div>
+      </section>
+    </div>
+    <div class="explain">
+      <h2>What to check next</h2>
+      <p>If daily use rose, compare the weather, heating hours, hot water use and indoor temperatures. A whole-home meter includes other appliances. These figures alone cannot tell you whether a heat pump has a fault.</p>
+      <p>For a change in rate, check the unit prices on both statements. With time-of-use pricing, the average rate can change simply because you used more electricity at peak times.</p>
+      <h2>How the comparison works</h2>
+      <p>Start with the previous cost. First change the number of days while keeping the old daily usage and rate. Next switch to the current daily usage at the old rate. Finally apply the current rate to all current units. This assigns the combined effect of price and usage changes to the rate step.</p>
+      <p>For example, 400 kWh at 24p costs £96. Over the same 30 days, 600 kWh at 28p costs £168. The extra 200 kWh adds £48 at the previous rate. The 4p rise adds £24 across all 600 kWh. Together they explain the £72 increase.</p>
+      <p>Only have one reading? Use the <a href="/tools/heat-pump-running-cost-calculator/">heat pump running cost calculator</a>. For help recording patterns, explore the <a href="/heat-pump-owners/">free owner guides</a> or <a href="/books/the-new-heat-pump-owners-operating-manual/">preview the heat pump manual</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .bill{padding-block:2rem 4rem}
+  .bill header,.explain{max-width:48rem}
+  .bill h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;margin:.4em 0}
+  .bill h2{font-size:1.55rem;margin:0 0 .6rem}
+  .panels,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .panels{margin:2rem 0;align-items:start}
+  form,.summary{border:1px solid var(--line);padding:clamp(.85rem,2.6vw,2rem);border-radius:12px}
+  .summary{background:var(--paper);border-top:5px solid var(--cyan);overflow-wrap:anywhere}
+  #change{font-size:clamp(1.65rem,3vw,2.45rem);font-variant-numeric:tabular-nums}
+  fieldset{padding:0;min-width:0;margin:0;border:0}
+  legend{font-weight:750;color:var(--navy);padding:0}
+  label{display:block;margin:.55rem 0;font-size:.95rem}
+  input{display:block;width:100%;min-width:0;padding:.6rem .4rem;font:inherit;font-size:1rem;border:1px solid var(--muted);border-radius:5px}
+  .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  button{font-size:1rem;cursor:pointer}
+  .small{font-size:.93rem;color:var(--muted)}
+  #bars{font-variant-numeric:tabular-nums;font-weight:650}
+  .bill :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  @media(max-width:820px){.panels{grid-template-columns:1fr}.pair{gap:.65rem}}
+  @media print{
+    :global(body nav),:global(body > header),:global(body > footer),.actions,.explain,.bill header .lede{display:none!important}
+    .bill{padding:0;font-size:10pt}.panels{display:block;margin:.5rem 0}.pair{grid-template-columns:1fr 1fr}
+    form,.summary{padding:.6rem;break-inside:avoid}.bill h1,#change{font-size:18pt}
+    label{margin:0}input{padding:0;border:0}
+  }
+</style>
+<script is:inline>
+(() => {
+  const byId = id => document.getElementById(id);
+  const form = byId('compare');
+  const inputs = [...form.querySelectorAll('input')];
+  const result = byId('result');
+  const money = p => (p < 0 ? '−' : '') + '£' + (Math.abs(p)/100).toFixed(2);
+  const signed = p => (p > 0 ? '+' : '') + money(p);
+  const round = n => Math.round(n + Number.EPSILON * n);
+  let rows;
+  function show(example) {
+    const [days, units, price, newDays, newUnits, newPrice] = inputs.map(el => el.valueAsNumber);
+    // Round cumulative costs to pennies so the three differences always reconcile.
+    const base = round(units * price);
+    const adjusted = round(units * price * newDays / days);
+    const atOldRate = round(newUnits * price);
+    const total = round(newUnits * newPrice);
+    const delta = total - base;
+    const changes = [adjusted-base, atOldRate-adjusted, total-atOldRate];
+    const labels = ['Billing days','Daily use','Unit price'];
+    const status = example ? 'Worked example' : 'Your comparison';
+    const headline = delta ? money(Math.abs(delta)) + (delta > 0 ? ' more' : ' less') : 'No cost change';
+    byId('status').textContent = status + ' · ' + headline;
+    byId('change').textContent = money(base) + ' → ' + money(total);
+    byId('totals').textContent = 'Change: ' + signed(delta) + (base ? ' (' + (delta*100/base).toFixed(1) + '%)' : ' · No percentage from a zero starting cost');
+    byId('daily').textContent = 'Daily electricity: ' + (units/days).toFixed(2) + ' → ' + (newUnits/newDays).toFixed(2) + ' kWh';
+    const max = Math.max(...changes.map(Math.abs));
+    const biggest = labels.filter((_,i) => Math.abs(changes[i]) === max);
+    byId('reason').textContent = max ? 'Largest effect by amount: ' + biggest.join(' and ') + '.' : 'All three effects are zero to the nearest penny.';
+    byId('bars').replaceChildren(...changes.map((p,i) => {
+      const line = document.createElement('div');
+      line.textContent = labels[i] + '  ' + signed(p);
+      const bar = document.createElement('div');
+      bar.style.cssText = 'height:8px;margin:4px 0 12px;border-radius:4px;background:' +
+        (p < 0 ? 'var(--cyan)' : 'var(--navy)') + ';width:' + (max ? Math.abs(p)*100/max : 0) + '%';
+      line.append(bar);
+      return line;
+    }));
+    byId('note').textContent = 'Bars show size. A minus sign means a saving. Energy only, excluding standing charges. Costs rounded to the nearest penny at each step.';
+    rows = [['Comparison',status],['Period','Days','kWh','Pence per kWh','Cost GBP'],
+      ['Previous',days,units,price,(base/100).toFixed(2)],['Current',newDays,newUnits,newPrice,(total/100).toFixed(2)],
+      ['Effect','Change GBP'],...changes.map((p,i)=>[labels[i],(p/100).toFixed(2)]),['Net change',(delta/100).toFixed(2)]];
+    result.hidden = false;
+  }
+  form.addEventListener('input', () => {
+    result.hidden = true;
+    byId('status').textContent = 'Select Compare periods to update the report.';
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const example = inputs.every(el=>el.valueAsNumber === Number(el.defaultValue));
+    show(example);
+    if (!example) document.dispatchEvent(new Event("heat-bill-compared"));
+    if (matchMedia('(max-width:820px)').matches) byId('status').scrollIntoView({block:'center'});
+  });
+  form.addEventListener('reset', e => {
+    e.preventDefault();
+    for (const input of inputs) input.value = input.defaultValue;
+    show(true);
+  });
+  byId('print').onclick = () => window.print();
+  byId('export').onclick = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    link.download = 'heat-pump-cost-comparison.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+  show(true);
+})();
+</script>

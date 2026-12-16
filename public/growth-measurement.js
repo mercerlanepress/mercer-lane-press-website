@@ -1,6 +1,7 @@
 // Consent-gated funnel counts. Never read form fields, link text or arbitrary URL parameters.
 (() => {
   const routes = {
+    '/tools/heat-pump-bill-increase-analyser/': ['heat_pump', 'tool', 'heat_bill'],
     '/tools/us-heat-pump-running-cost-by-state/': ['heat_pump', 'tool', 'us_heat_rates'],
     '/tools/construction-labor-cost-reference/': ['construction', 'tool', 'us_labor_costs'],
     '/5g-home-internet/': ['5g-home-internet', 'guide', '5g_hub'],
@@ -153,6 +154,13 @@
     }
   });
   // A valid explicit calculation, never the prefilled example or each keystroke.
+  if (current[2] === 'heat_bill') {
+    document.addEventListener('heat-bill-compared', () => send('heat_bill_compared'));
+    document.addEventListener('click', event => {
+      if (event.target.id === 'export') send('heat_bill_csv_click');
+      if (event.target.id === 'print') send('heat_bill_print_click');
+    });
+  }
   let calculated = false;
   document.addEventListener('submit', event => {
     if (current[2] !== 'heat_cost' || event.target?.id !== 'heat-cost-form' || calculated) return;

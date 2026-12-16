@@ -1,6 +1,7 @@
 // Consent-gated funnel counts. Never read form fields, link text or arbitrary URL parameters.
 (() => {
   const routes = {
+    '/tools/housekeeping-workload-balancer/': ['hotel-housekeeping-supervision', 'tool', 'room_board'],
     '/tools/heat-pump-bill-increase-analyser/': ['heat_pump', 'tool', 'heat_bill'],
     '/tools/us-heat-pump-running-cost-by-state/': ['heat_pump', 'tool', 'us_heat_rates'],
     '/tools/construction-labor-cost-reference/': ['construction', 'tool', 'us_labor_costs'],
@@ -154,6 +155,14 @@
     }
   });
   // A valid explicit calculation, never the prefilled example or each keystroke.
+  if (current[2] === 'room_board') {
+    document.addEventListener('room-board-reviewed', () => send('room_board_reviewed'));
+    document.addEventListener('room-board-adjusted', () => send('room_board_adjusted'));
+    document.addEventListener('click', event => {
+      if (event.target.id === 'csv') send('room_board_csv_click');
+      if (event.target.id === 'paper') send('room_board_print_click');
+    });
+  }
   if (current[2] === 'heat_bill') {
     document.addEventListener('heat-bill-compared', () => send('heat_bill_compared'));
     document.addEventListener('click', event => {

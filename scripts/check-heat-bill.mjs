@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const page = readFileSync('src/pages/tools/heat-pump-bill-increase-analyser.astro','utf8');
 const script = page.split('<script is:inline>')[1].split('</script>')[0];
 const growth = readFileSync('public/growth-measurement.js','utf8');
-const inputs=[30,400,24,30,600,28].map(n=>({defaultValue:String(n),valueAsNumber:n}));
+const inputs=[30,400,24,30,600,28].map(n=>({defaultValue:String(n),valueAsNumber:n,set value(v){this.valueAsNumber=Number(v)}}));
 const elements={}, handlers={}, hits=[];
 let consent='denied', file;
 function element(id) {
@@ -41,4 +41,8 @@ assert.match(elements.status.textContent,/No cost change/);
 compare([3,1,10,4,2,12],['+£0.03','+£0.07','+£0.04']);
 elements.export.onclick();
 assert.match(await file.text(),/Net change,0.14/);
+inputs[3].valueAsNumber=0;
+handlers.comparereset({preventDefault(){}});
+assert.equal(inputs[3].valueAsNumber,30);
+assert.equal(elements.daily.textContent,'Daily electricity: 13.33 → 20.00 kWh');
 console.log('Comparison, rounding, CSV and consent checks passed');

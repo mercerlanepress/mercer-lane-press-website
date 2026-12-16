@@ -135,7 +135,11 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
     if (!example) document.dispatchEvent(new Event("heat-bill-compared"));
     if (matchMedia('(max-width:820px)').matches) byId('status').scrollIntoView({block:'center'});
   });
-  form.addEventListener('reset', () => queueMicrotask(()=>show(true)));
+  form.addEventListener('reset', e => {
+    e.preventDefault();
+    for (const input of inputs) input.value = input.defaultValue;
+    show(true);
+  });
   byId('print').onclick = () => window.print();
   byId('export').onclick = () => {
     const link = document.createElement('a');

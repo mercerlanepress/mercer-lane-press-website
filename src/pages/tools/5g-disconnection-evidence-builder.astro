@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout title="5G Home Internet Dropout Log & Support Report" description="Record 5G home internet interruptions, compare Ethernet and Wi-Fi observations, and export a clear report for your provider. Free, no account needed." sensitiveTool={true}>
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Tools',href:'/tools/'},{name:'5G dropout log'}]}/>
+  <article class="wrap log">
+    <header>
+      <p class="eyebrow">5G home internet · Free evidence builder</p>
+      <h1>Internet keeps dropping?</h1>
+      <p class="lede">Log each interruption once. Turn the times, devices and checks into a report you can share with your provider.</p>
+    </header>
+    <noscript>Enable JavaScript for the interactive log or use the <a href="/5g-home-internet/keeps-disconnecting/">printable checklist in the guide</a>.</noscript>
+    <div class="tools">
+      <div><strong>Keeping a log for several days?</strong><br/>Save a file before closing this tab. Reopen it here to keep adding entries.</div>
+      <div class="actions">
+        <button type="button" id="save" disabled>Save log file</button>
+        <button type="button" id="open">Open log file</button>
+        <input id="file" type="file" accept=".json,application/json" hidden/>
+      </div>
+    </div>
+    <p id="notice" role="status"></p>
+    <div class="layout">
+      <form id="incident" autocomplete="off">
+        <h2 id="entryTitle">Record an interruption</h2>
+        <p>Use one local time zone throughout. Enter the start and duration once per incident, even if several devices dropped.</p>
+        <div class="pair">
+          <label>Start date<input id="day" type="date" min="2000-01-01" required/></label>
+          <label>Start time<input id="time" type="time" required/></label>
+          <label>Minutes offline<input id="minutes" type="number" min="1" max="10080" required placeholder="e.g. 12"/></label>
+          <label>Devices affected<input id="devices" type="number" min="1" max="999" placeholder="Unknown"/></label>
+        </div>
+        <p class="hint">Use whole minutes for completed interruptions, up to seven days each. Leave the device count blank if unknown.</p>
+        <h3>Could you get online?</h3>
+        <p class="hint">Record checks made during this interruption. If you only saw the Wi-Fi icon, leave the internet test as untested.</p>
+        <div class="pair">
+          <label>Via Wi-Fi<select id="wifi"></select></label>
+          <label>Via Ethernet<select id="wired"></select></label>
+        </div>
+        <label>Gateway light or app status<select id="gateway"></select></label>
+        <label>How access returned<select id="recovery"></select></label>
+        <div class="actions">
+          <button type="submit" class="button" id="add">Add to log</button>
+          <button type="button" id="now">Ended just now</button>
+          <button type="button" id="cancel" hidden>Cancel edit</button>
+        </div>
+        <p role="alert" id="problem"></p>
+      </form>
+      <section class="panel">
+        <p class="eyebrow">Provider report</p>
+        <h2 id="count">No interruptions logged</h2>
+        <p id="sample">Example: If two devices lose Wi-Fi internet access for 12 minutes while Ethernet still works, log one 12-minute interruption.</p>
+        <div id="results" hidden>
+          <p id="range"></p>
+          <div id="stats"></div>
+          <p class="hint">Only incidents with two explicit tests count as paired checks. These observations cannot establish the cause.</p>
+        </div>
+        <hr/>
+        <h3>Connection details <small>(optional)</small></h3>
+        <p class="hint">Apply to the entire log. Omit names, passwords, addresses, account numbers and device serial numbers.</p>
+        <label>Provider<input id="provider" type="text" maxlength="60" autocomplete="off"/></label>
+        <label>Gateway model<input id="model" type="text" maxlength="60" autocomplete="off"/></label>
+      </section>
+    </div>
+    <section id="history" hidden>
+      <h2>Interruption history</h2>
+      <div id="entries"></div>
+      <h2>Message for support</h2>
+      <p class="hint">Check the message before sharing. Copying, printing or saving does not send it to anyone.</p>
+      <textarea readonly id="report" aria-label="Message for support" rows="10"></textarea>
+      <div class="actions">
+        <button class="button" id="copy" type="button">Copy report</button>
+        <button id="csv" type="button">Download CSV</button>
+        <button id="print" type="button">Print report</button>
+      </div>
+      <p id="copyStatus" role="status"></p>
+    </section>
+    <section class="help">
+      <h2>What to record next time</h2>
+      <p>Check a second device if possible. If you have a wired device already connected, compare its internet access at the same time. Record any gateway status before changing anything. One device failing may have a different explanation from all devices losing access together.</p>
+      <p>This is a manual record, not continuous monitoring. The tool adds the durations you enter. It rejects overlapping entries and uses local clock times without daylight-saving adjustments.</p>
+      <p>Your entries stay in this tab until you leave. Save a JSON log to resume later. Downloads include the connection details you enter. Keep files private, especially on a shared computer.</p>
+      <p>For more help, use the <a href="/5g-home-internet/keeps-disconnecting/">5G dropout troubleshooting guide</a>, explore <a href="/5g-home-internet/">other connection problems</a> or <a href="/books/the-5g-home-internet-troubleshooting-manual/">preview the troubleshooting manual</a>.</p>
+    </section>
+    <pre id="printout"></pre>
+  </article>
+</BaseLayout>
+<style>
+  .log{padding-block:2rem 4rem}
+  header,.help{max-width:49rem}
+  h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.06;margin:.3em 0}
+  h2,h3{line-height:1.2;margin:.6em 0}
+  h2{font-size:1.6rem}h3{font-size:1.2rem}
+  .tools,.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .tools{justify-content:space-between;border-block:1px solid var(--line);padding:1rem 0;font-size:.96rem}
+  .layout,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+  .pair{align-items:end;gap:.7rem}
+  form,.panel{border:1px solid var(--line);border-radius:10px;padding:clamp(.8rem,2.5vw,1.7rem)}
+  .panel{background:var(--paper);border-top:5px solid var(--cyan)}
+  label{display:block;font-weight:650;font-size:.94rem;margin-block:.55rem}
+  input:not([hidden]),select,textarea{display:block;box-sizing:border-box;min-width:0;width:100%;font:inherit;font-size:1rem;font-weight:400;background:white;color:var(--ink);border:1px solid var(--muted);border-radius:5px;padding:.55rem;margin-top:.2rem}
+  textarea{resize:vertical}
+  .actions{margin-block:.9rem}
+  .log :global(button){font:inherit;font-size:.97rem;font-weight:650;border-radius:6px;cursor:pointer}
+  .log :global(button:not(.button)){background:white;color:var(--navy);border:1px solid var(--navy);padding:.55rem .8rem}
+  button:disabled{opacity:.55;cursor:default}
+  .log :global(:focus-visible){outline:3px solid var(--cyan);outline-offset:3px}
+  .hint,small{font-size:.92rem;color:var(--muted);font-weight:400}
+  #problem{color:#98351d;font-weight:650}
+  #count{font-size:clamp(1.7rem,3vw,2.3rem)}
+  #stats :global(div){display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.45rem 0;gap:.5rem}
+  #entries :global(section){border-left:4px solid var(--cyan);padding:.6rem 1rem;margin:1rem 0;background:var(--paper);overflow-wrap:anywhere}
+  #entries :global(button){margin:.6rem .6rem 0 0}
+  #history,.help{margin-top:2rem}
+  #printout{display:none}
+  @media(max-width:810px){.layout{grid-template-columns:1fr}}
+  @media(max-width:460px){.pair{grid-template-columns:1fr;gap:0}}
+  @media print{
+    :global(body > header),:global(body > footer),:global(body nav),.log>:not(#printout){display:none!important}
+    .log{padding:0}#printout{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.45 sans-serif}
+  }
+</style>
+<script is:inline>
+(() => {
+  const checks=['Not tested','Online','Offline'];
+  const choices={wifi:checks,wired:checks,gateway:['Not observed','Normal indicators','No signal shown','Warning shown','Restarting','No power shown','Other or unclear'],recovery:['Unknown','Without a restart','After reconnecting Wi-Fi','After restarting the gateway','After provider action','Other']};
+  const clean=s=>typeof s==='string' && s.length<=60 && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(s);
+  const start=r=>Date.parse(r.at+':00Z')/60000;
+  function validate(data,now){
+    if(data?.version!==1 || !clean(data.provider) || !clean(data.model) || !Array.isArray(data.items) || data.items.length>200) throw Error('Use a saved log from this tool with up to 200 entries.');
+    let end=0;
+    for(const r of data.items){
+      if(typeof r?.at!=='string' || !/^20\d\d-\d\d-\d\dT\d\d:\d\d$/.test(r.at) || !Number.isFinite(start(r)) || new Date(start(r)*60000).toISOString().slice(0,16)!==r.at) throw Error('Check the date and start time.');
+      if(!Number.isInteger(r.minutes) || r.minutes<1 || r.minutes>10080 || (r.devices!==null && (!Number.isInteger(r.devices)||r.devices<1||r.devices>999))) throw Error('Check the duration and device count.');
+      if(Object.keys(choices).some(k=>!choices[k].includes(r[k]))) throw Error('Unrecognised connection check.');
+    }
+    data.items.sort((a,b)=>start(a)-start(b));
+    for(const r of data.items){
+      if(start(r)<end) throw Error('This overlaps another interruption. Edit that entry or check the start time.');
+      end=start(r)+r.minutes;
+      if(end>now) throw Error('Enter a completed interruption. Check that the start time plus duration is in the past.');
+    }
+  }
+  function totals(items){
+    const count=fn=>items.filter(fn).length;
+    return {
+      minutes:items.reduce((n,r)=>n+r.minutes,0),
+      days:new Set(items.map(r=>r.at.slice(0,10))).size,
+      paired:count(r=>r.wifi!==checks[0] && r.wired!==checks[0]),
+      both:count(r=>r.wifi==='Offline' && r.wired==='Offline'),
+      wireless:count(r=>r.wifi==='Offline' && r.wired==='Online'),
+      automatic:count(r=>r.recovery==='Without a restart')
+    };
+  }
+  const cell=value=>{
+    const s=String(value);
+    return '"' + (/^\s*[=+@-]/.test(s)?"'":'') + s.replaceAll('"','""') + '"';
+  };
+  const el=id=>document.getElementById(id);
+  const form=el('incident');
+  const profiles=['provider','model'];
+  const fields=Object.keys(choices);
+  let items=[], editing=null;
+  const local=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+  for(const key of fields) for(const choice of choices[key]) el(key).add(new Option(choice,choice));
+  const data=()=>({version:1,provider:el('provider').value.trim(),model:el('model').value.trim(),items});
+  const signal=name=>document.dispatchEvent(new Event(name));
+  const say=(id,s)=>el(id).textContent=s;
+  function reset(){
+    editing=null;
+    form.reset();
+    el('day').value=local().slice(0,10);
+    el('cancel').hidden=true;
+    say('entryTitle','Record an interruption');
+    say('add','Add to log');
+    say('problem','');
+  }
+  function edit(r){
+    reset();
+    editing=r;
+    el('day').value=r.at.slice(0,10);
+    el('time').value=r.at.slice(11);
+    el('minutes').value=r.minutes;
+    el('devices').value=r.devices??'';
+    for(const k of fields) el(k).value=r[k];
+    el('cancel').hidden=false;
+    say('add','Update entry');
+    say('entryTitle','Edit interruption');
+    el('day').focus();
+  }
+  function message(){
+    const {provider,model}=data();
+    const t=totals(items);
+    const lines=['5G home internet support request',provider && 'Provider: '+provider,model && 'Gateway: '+model].filter(Boolean);
+    lines.push('', 'Please check your service records for these local times and advise on the next steps.',
+      'Logged interruptions: '+items.length+' on '+t.days+' distinct start date(s). Total recorded minutes: '+t.minutes+'.',
+      t.paired?'Both connections offline: '+t.both+' of '+t.paired+' paired checks. Wi-Fi offline with Ethernet online: '+t.wireless+'.':'No paired Wi-Fi and Ethernet checks recorded.',
+      'Recovered without a restart: '+t.automatic+'. Manual observations only.');
+    for(const r of items) lines.push('',r.at.replace('T',' ')+' · '+r.minutes+' min · Devices affected: '+(r.devices??'unknown'),
+      'Wi-Fi: '+r.wifi+' | Ethernet: '+r.wired+' | Gateway: '+r.gateway+' | Recovery: '+r.recovery);
+    el('report').value=lines.join('\n');
+    say('printout',items.length?el('report').value:'No recorded interruptions.');
+    say('copyStatus','');
+  }
+  function render(){
+    const t=totals(items);
+    el('save').disabled=!items.length;
+    el('history').hidden=el('results').hidden=!items.length;
+    el('sample').hidden=!!items.length;
+    say('count',items.length?t.minutes+' min recorded':'No interruptions logged');
+    say('range',items.length+' interruption(s) · '+t.days+' distinct start date(s)');
+    el('stats').replaceChildren(...[['Both connections tested',t.paired],['Both offline',t.both],['Wi-Fi offline, Ethernet online',t.wireless],['Recovered without restart',t.automatic]].map(([name,n])=>{
+      const line=document.createElement('div'),value=document.createElement('strong');
+      value.textContent=n;line.append(name,value);return line;
+    }));
+    el('entries').replaceChildren(...items.map(r=>{
+      const box=document.createElement('section'),title=document.createElement('strong');
+      title.textContent=r.at.replace('T',' ')+' · '+r.minutes+' min';
+      box.append(title,document.createElement('br'),'Devices: '+(r.devices??'unknown')+' · Wi-Fi: '+r.wifi+' · Ethernet: '+r.wired,document.createElement('br'),r.gateway+' · '+r.recovery,document.createElement('br'));
+      for(const label of ['Edit','Remove']){
+        const button=document.createElement('button');
+        button.type='button';button.textContent=label;
+        button.onclick=()=>{
+          if(label==='Edit') return edit(r);
+          if(!confirm('Remove this interruption from the current log?')) return;
+          items=items.filter(x=>x!==r);
+          if(editing===r)reset();
+          say('notice','Entry removed.');render();
+        };
+        box.append(button);
+      }
+      return box;
+    }));
+    message();
+  }
+  for(const id of profiles) el(id).oninput=message;
+  el('now').onclick=()=>{if(!el('minutes').value || !el('minutes').reportValidity()){say('problem','Enter the duration first.');return}
+    say('problem','');
+    const s=new Date((start({at:local()})-el('minutes').valueAsNumber)*60000).toISOString();el('day').value=s.slice(0,10);el('time').value=s.slice(11)};
+  el('cancel').onclick=reset;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const r={at:el('day').value+'T'+el('time').value,minutes:el('minutes').valueAsNumber,devices:el('devices').value?el('devices').valueAsNumber:null};
+    for(const k of fields) r[k]=el(k).value;
+    const next={...data(),items:[...items.filter(x=>x!==editing),r]};
+    try{validate(next,start({at:local()}))}catch(err){say('problem',err.message);return}
+    items=next.items;
+    say('notice',editing?'Entry updated.':'Interruption added. '+items.length+' in this log.');
+    if(!editing) signal('dropout-added');
+    reset();render();
+    el('count').scrollIntoView({block:'center'});
+  };
+  function download(content,ext,mime){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+    a.download='5g-dropouts.'+ext;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  el('save').onclick=()=>{
+    if(!profiles.every(k=>clean(el(k).value.trim())))return say('notice','Use plain text in the connection details.');
+    download(JSON.stringify(data()),'json','application/json');
+  };
+  el('open').onclick=()=>el('file').click();
+  el('file').onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    e.target.value='';
+    try{
+      if(file.size>250000)throw Error('Select a JSON log under 250 KB.');
+      const d=JSON.parse(await file.text());
+      validate(d,start({at:local()}));
+      if(!d.items.length)throw Error('No entries in this log.');
+      if((items.length||data().provider||data().model) && !confirm('Replace the current log and connection details with this file?'))return;
+      items=d.items.map(({at,minutes,devices,wifi,wired,gateway,recovery})=>({at,minutes,devices,wifi,wired,gateway,recovery}));
+      for(const k of profiles)el(k).value=d[k];
+      reset();render();say('notice','Opened '+items.length+' entries.');
+    }catch(err){say('notice',err instanceof SyntaxError?'Select a valid JSON log from this tool.':err.message)}
+  };
+  el('csv').onclick=()=>{
+    const {provider,model}=data();
+    const rows=[['Local start','Minutes','Devices','Wi-Fi','Ethernet','Gateway status','Recovery','Provider','Model'],
+      ...items.map(r=>[r.at,r.minutes,r.devices??'',r.wifi,r.wired,r.gateway,r.recovery,provider,model])];
+    download(rows.map(row=>row.map(cell).join(',')).join('\r\n'),'csv','text/csv;charset=utf-8');
+  };
+  el('print').onclick=()=>window.print();
+  el('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(el('report').value);say('copyStatus','Report copied.')}
+    catch{el('report').select();say('copyStatus','Report selected. Use your device’s Copy command.')}
+  };
+  reset();render();
+})();
+</script>

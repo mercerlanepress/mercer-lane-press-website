@@ -46,6 +46,7 @@ export const GET: APIRoute = async () => {
     '/tools/landscape-bid-readiness-checklist/',
     '/tools/landscape-estimating-job-costing-system/',
     '/tools/construction-labor-cost-reference/', '/tools/us-heat-pump-running-cost-by-state/',
+    '/tools/5g-disconnection-evidence-builder/',
     '/tools/housekeeping-workload-balancer/',
     '/tools/heat-pump-bill-increase-analyser/',
     '/tools/heat-pump-running-cost-calculator/',

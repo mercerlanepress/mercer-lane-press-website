@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Hotel Housekeeping Workload Balancer | Free Room Board" description="Compare housekeeping assignments by checkout and stayover minutes, shift capacity and floor. Review a suggested room move or swap and print an anonymous board." sensitiveTool={true}>
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Tools',href:'/tools/'},{name:'Housekeeping room board'}]}/>
+  <article class="wrap planner">
+    <p class="eyebrow">Hotel operations · Free shift planner</p>
+    <h1>Housekeeping workload balancer</h1>
+    <p class="lede">Four attendants, 15 rooms each. In this example, one board takes 90 minutes longer than another. Compare the work before handing out the keys.</p>
+    <noscript>Enable JavaScript to edit the room board and see suggestions.</noscript>
+    <form id="boards" autocomplete="off">
+      <section class="setup">
+        <div><h2>Time per room</h2><p>Use your hotel's approved minutes. The starting values are examples.</p></div>
+        <label>Checkout (min)<input type="number" required min="1" max="1440" value="30"/></label>
+        <label>Stayover (min)<input type="number" required min="1" max="1440" value="20"/></label>
+      </section>
+      <h2>Room assignments</h2>
+      <p>Use one letter per attendant. Enter available minutes after breaks, meetings and other unavailable time. Only boards with the same zone number can exchange rooms.</p>
+      <details><summary>How to handle suites, late checkouts and priority arrivals</summary>
+        <p>Include these rooms in the checkout or stayover totals. Under <strong>Keep fixed</strong>, count each restricted room once in its service category. Include rooms with a timing, access or training restriction. Add extra minutes for suite work, walking or other duties once per board. Those minutes stay with the board, so keep the associated rooms fixed.</p>
+        <p>Give separate buildings or floors different zone numbers. A zero-minute capacity leaves the board unavailable for transfers. Reassign any remaining work on that board manually. Never enter guest names or room numbers.</p>
+      </details>
+      <div id="cards"></div>
+      <div class="actions">
+        <button type="button" id="add">Add attendant</button>
+        <button type="button" id="remove">Remove last</button>
+        <button type="button" id="clear">Clear assignments</button>
+        <button type="button" id="example">Restore example</button>
+      </div>
+      <p class="small">2–24 boards. Removing the last board clears its rooms. Clearing assignments keeps your times, zones and availability.</p>
+      <button type="submit" class="button">Review workload</button>
+    </form>
+    <p id="message" role="status"></p>
+    <section id="report" hidden>
+      <p class="eyebrow" id="kind"></p>
+      <h2 id="heading"></h2>
+      <p id="capacity"></p>
+      <div id="loads"></div>
+      <div class="advice">
+        <h3>Supervisor review</h3>
+        <p id="proposal"></p>
+        <p id="effect"></p>
+        <div class="actions">
+          <button class="button" type="button" id="apply">Apply suggestion</button>
+          <button type="button" id="undo">Undo last change</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="csv">Download CSV</button>
+        <button type="button" id="paper">Print board</button>
+      </div>
+    </section>
+    <section class="method">
+      <h2>How to read the board</h2>
+      <p>Ten checkouts at 30 minutes plus five stayovers at 20 minutes take 400 minutes. With 420 available minutes, that leaves 20 minutes spare. On a shorter shift the same work may exceed capacity.</p>
+      <p>The planner compares each workload with the time available. It checks one same-zone transfer or checkout–stayover swap at a time. It first favors reducing overbooked minutes, then bringing the two workloads closer together as a percentage of capacity. It skips changes that increase the pair's peak load or overbooking.</p>
+      <p>A suggestion changes counts only. Check the actual rooms, route, release times, training and hotel procedures before applying it. Total time alone cannot guarantee check-in readiness. If work still exceeds capacity, escalate the shortfall and review coverage.</p>
+      <p>Figures stay in this tab. Download or print before leaving. For the morning briefing, use the <a href="/hotel-housekeeping-supervision/">housekeeping supervisor guides</a> or <a href="/books/your-first-30-days-as-a-hotel-housekeeping-supervisor/">preview Your First 30 Days as a Hotel Housekeeping Supervisor</a>.</p>
+    </section>
+  </article>
+</BaseLayout>
+<style>
+  .planner{padding-block:2rem 4rem}
+  h1{font-size:clamp(2.05rem,5vw,3.5rem);line-height:1.08;margin:.3em 0}
+  h2,h3{margin:0;line-height:1.2}
+  .lede,.method,form>p,form>details{max-width:49rem}
+  .setup,.advice{padding:1.25rem;background:var(--paper);border-left:4px solid var(--cyan);margin:1.5rem 0;border-radius:6px}
+  .setup{display:grid;grid-template-columns:1fr 10rem 10rem;gap:1rem;align-items:center}
+  .setup p{margin:.35rem 0 0}
+  #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+  #cards :global(fieldset){min-width:0;margin:0;border:1px solid var(--line);border-radius:10px;padding:1rem}
+  #cards :global(legend){font-weight:750;color:var(--navy);padding:0 .4rem}
+  #cards :global(.fields){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+  #cards :global(details){margin-top:.7rem}
+  .planner :global(summary){cursor:pointer;color:var(--cyan);font-weight:650}
+  .planner :global(label){font-size:.92rem;font-weight:600;display:flex;flex-direction:column;justify-content:flex-end}
+  .planner :global(input){display:block;width:100%;min-width:0;padding:.55rem;border:1px solid var(--muted);border-radius:5px;font-size:1rem;margin-top:.2rem}
+  .planner :global(:focus-visible){outline:3px solid var(--cyan);outline-offset:3px}
+  button{cursor:pointer;font:inherit;font-weight:650;border-radius:5px}
+  button:not(.button){background:white;color:var(--navy);border:1px solid var(--navy);padding:.55rem .85rem}
+  button:disabled{opacity:.5;cursor:default}
+  .actions{display:flex;flex-wrap:wrap;gap:.65rem}
+  .small{font-size:.9rem;color:var(--muted)}
+  #report{margin-top:1.5rem;scroll-margin-top:1rem}
+  #loads :global(.load){display:grid;grid-template-columns:4rem 1fr 1fr;align-items:center;gap:.8rem;padding:.9rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+  #loads :global(strong){font-size:1.35rem}
+  #loads :global(meter){display:block;width:100%;height:1.1rem;accent-color:var(--cyan)}
+  #loads :global(.over){color:#98351d;font-weight:700}
+  #message{font-weight:650}
+  .method{margin-top:2rem}
+  @media(max-width:850px){#cards{grid-template-columns:1fr}.setup{grid-template-columns:1fr 1fr}.setup div{grid-column:1/-1}}
+  @media(max-width:540px){#cards :global(.fields){grid-template-columns:repeat(2,minmax(0,1fr))}#loads :global(.load){grid-template-columns:2rem 1fr}#loads :global(.load div){grid-column:2}.setup{padding:.8rem;gap:.6rem}}
+  @media print{
+    :global(body > header),:global(body > footer),:global(body nav),form,.actions,.method,.lede,.planner>p,#message,.advice{display:none!important}
+    .planner{padding:0;font-size:10pt}h1{font-size:16pt}h2{font-size:14pt}#loads :global(.load){padding:.45rem 0}
+  }
+</style>
+<script is:inline>
+(() => {
+  const letter = i => String.fromCharCode(65+i);
+  function analyse(boards, checkout, stay) {
+    const minutes = boards.map(([c,s,,extra]) => c*checkout+s*stay+extra);
+    let best = null;
+    for (const [i,a] of boards.entries()) for (const [j,b] of boards.entries()) {
+      if (i===j || a[4]!==b[4] || !a[2] || !b[2]) continue;
+      const x=minutes[i], y=minutes[j], u=a[2], v=b[2];
+      const gap=x/u-y/v;
+      if (gap<=0) continue;
+      for (const [c,s] of [[1,0],[0,1],[1,-1],[-1,1]]) {
+        if (a[0]-c<a[5] || a[1]-s<a[6] || b[0]+c<b[5] || b[1]+s<b[6]) continue;
+        if (b[0]+c>500 || b[1]+s>500) continue;
+        const shift=c*checkout+s*stay;
+        if (shift<=0 || (y+shift)*u>x*v) continue;
+        const gain=gap-Math.abs((x-shift)/u-(y+shift)/v);
+        const saved=Math.max(0,x-u)+Math.max(0,y-v)-Math.max(0,x-shift-u)-Math.max(0,y+shift-v);
+        if (gain<1e-9 || saved<0) continue;
+        if (!best || saved>best.saved || (saved===best.saved && (gain>best.gain+1e-9 || (Math.abs(gain-best.gain)<1e-9 && gap>best.gap))))
+          best={i,j,c,s,shift,saved,gain,gap};
+      }
+    }
+    return {minutes,best};
+  }
+  const el=id=>document.getElementById(id);
+  const form=el('boards'), cards=el('cards'), report=el('report');
+  const rates=[...form.querySelectorAll('input')];
+  const sample=[[10,5],[5,10],[12,3],[3,12]].map(row=>[...row,420,0,1,0,0]);
+  const text=(id,value)=>el(id).textContent=value;
+  const inputs=node=>[...node.querySelectorAll('input')];
+  const read=()=>[...cards.children].map(card=>inputs(card).map(n=>n.valueAsNumber));
+  const node=(tag,value='')=>Object.assign(document.createElement(tag),{textContent:value});
+  const signal=name=>document.dispatchEvent(new Event(name));
+  let previous=null, move=null, rows=[], example=true;
+  function append(values){
+    const card=node('fieldset');
+    card.append(node('legend','Attendant '+letter(cards.children.length)));
+    const fields=node('div'), fixed=node('div'), details=node('details');
+    fields.className=fixed.className='fields';
+    details.append(node('summary','Keep fixed'),fixed);
+    const labels=['Checkouts','Stayovers','Available min','Extra min','Zone','Fixed checkouts','Fixed stayovers'];
+    values.forEach((value,i)=>{
+      const label=node('label',labels[i]);
+      const input=Object.assign(node('input'),{type:'number',required:true,min:i===4?'1':'0',max:[500,500,1440,1440,999,500,500][i],value});
+      label.append(input);
+      (i<5 ? fields : fixed).append(label);
+    });
+    card.append(fields,details);
+    cards.append(card);
+    updateControls();
+  }
+  function updateControls(){
+    el('add').disabled=cards.children.length>=24;
+    el('remove').disabled=cards.children.length<=2;
+  }
+  function invalidate(){
+    report.hidden=true;
+    previous=move=null;
+    example=false;
+    text('message','Select Review workload to refresh the board.');
+  }
+  function review(){
+    const [checkout,stay]=rates.map(n=>n.valueAsNumber);
+    const boards=read();
+    const {minutes,best}=analyse(boards,checkout,stay);
+    move=best;
+    const sum=arr=>arr.reduce((a,b)=>a+b,0);
+    const over=sum(boards.map((b,i)=>Math.max(0,minutes[i]-b[2])));
+    text('kind',example?'Worked example':'Current assignments');
+    text('heading',sum(boards.map(b=>b[0]+b[1]))+' rooms · '+sum(minutes)+' min of work');
+    text('capacity',sum(boards.map(b=>b[2]))+' min available · '+over+' min over capacity across individual boards. Checkout '+checkout+' min · Stayover '+stay+' min.');
+    rows=[['Board','Zone','Checkouts','Stayovers','Fixed checkouts','Fixed stayovers','Extra minutes','Available minutes','Work minutes','Spare minutes','Minutes per checkout','Minutes per stayover']];
+    el('loads').replaceChildren(...boards.map(([c,s,available,extra,zone,fc,fs],i)=>{
+      const work=minutes[i], spare=available-work;
+      const line=node('div'), info=node('div'), status=node('div');
+      line.className='load';
+      info.append('Zone '+zone+' · '+c+' checkouts / '+s+' stayovers',node('br'),
+        'Fixed: '+fc+' / '+fs+' · Extra: '+extra+' min');
+      const percent=available?' ('+(100*work/available).toFixed(1)+'%)':'';
+      status.append(work+' / '+available+' min'+percent);
+      if(available) {
+        const bar=Object.assign(node('meter'),{max:available,value:Math.min(work,available)});
+        bar.setAttribute('aria-hidden','true');
+        status.append(bar);
+      } else status.append(node('br'));
+      const detail=node('span',spare<0 ? -spare+' min over' : !available?'Unavailable':spare+' min spare');
+      if(spare<0) detail.className='over';
+      status.append(detail);
+      line.append(node('strong',letter(i)),info,status);
+      rows.push([letter(i),zone,c,s,fc,fs,extra,available,work,spare,checkout,stay]);
+      return line;
+    }));
+    el('undo').hidden=!previous;
+    el('apply').hidden=!best;
+    if(best){
+      const {i,j,c,s,shift}=best;
+      const room=c>0?'checkout':'stayover';
+      text('proposal',c+s===0 ? 'Swap one '+room+' from '+letter(i)+' for one '+(s<0?'stayover':'checkout')+' from '+letter(j)+'.' : 'Move one '+room+' from '+letter(i)+' to '+letter(j)+'.');
+      text('effect',letter(i)+': '+minutes[i]+' → '+(minutes[i]-shift)+' min. '+letter(j)+': '+minutes[j]+' → '+(minutes[j]+shift)+' min. Check room locations and timing first.');
+    } else {
+      text('proposal','No single eligible move or swap improves the balance.');
+      text('effect',over?'Review staffing, fixed rooms and zone limits with the supervisor.':'Check timing and access before releasing the board.');
+    }
+    report.hidden=false;
+    text('message',over?over+' overbooked minutes. Review coverage.':'No individual board exceeds its available time.');
+  }
+  function reset(){
+    cards.replaceChildren();
+    rates[0].value=30; rates[1].value=20;
+    sample.forEach(append);
+    previous=null; example=true;
+    review();
+  }
+  form.addEventListener('input',e=>{
+    invalidate();
+    const field=e.target.closest('fieldset');
+    if(field) inputs(field).forEach(n=>n.setCustomValidity(''));
+  });
+  form.addEventListener('invalid',e=>{
+    const details=e.target.closest('details');
+    if(details) details.open=true;
+  },true);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    for(const card of cards.children){
+      const fields=inputs(card);
+      for(const k of [0,1]) if(fields[k+5].valueAsNumber>fields[k].valueAsNumber){
+        card.querySelector('details').open=true;
+        fields[k+5].setCustomValidity('Fixed rooms cannot exceed this room count.');
+        fields[k+5].reportValidity();
+        return;
+      }
+    }
+    review();
+    if(!example) signal('room-board-reviewed');
+    report.scrollIntoView({block:'start'});
+  };
+  el('add').onclick=()=>{invalidate();append([0,0,420,0,1,0,0]);};
+  el('remove').onclick=()=>{invalidate();cards.lastElementChild.remove();updateControls();};
+  el('example').onclick=reset;
+  el('clear').onclick=()=>{
+    invalidate();
+    for(const card of cards.children) inputs(card).forEach((n,k)=>{
+      n.setCustomValidity('');
+      if(![2,4].includes(k)) n.value=0;
+    });
+  };
+  el('apply').onclick=()=>{
+    if(!move) return;
+    previous=read();
+    const {i,j,c,s}=move;
+    for(const [index,sign] of [[i,-1],[j,1]]){
+      const fields=inputs(cards.children[index]);
+      fields[0].value=previous[index][0]+sign*c;
+      fields[1].value=previous[index][1]+sign*s;
+    }
+    if(!example) signal('room-board-adjusted');
+    review();
+  };
+  el('undo').onclick=()=>{
+    if(!previous) return;
+    previous.forEach((row,i)=>inputs(cards.children[i]).forEach((n,k)=>n.value=row[k]));
+    previous=null;
+    review();
+  };
+  el('paper').onclick=()=>window.print();
+  el('csv').onclick=()=>{
+    const link=node('a');
+    link.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    link.download='housekeeping-board.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+  reset();
+})();
+</script>

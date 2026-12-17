@@ -74,6 +74,8 @@ For speed variation rather than a complete loss, use the [slow-speed guide](/5g-
 
 ## Copy this dropout log for provider support
 
+For repeated interruptions, use the [5G disconnection evidence builder](/tools/5g-disconnection-evidence-builder/) to combine your observations into one printable report. For a single incident, use the table below.
+
 Copy this template for each interruption. Leave unavailable readings blank rather than guessing. Keep the log on your own device; it does not need account credentials or passwords.
 
 | Field | Your observation |

@@ -16,11 +16,15 @@ related:
 
 | What you see | What to investigate first |
 | --- | --- |
-| No border router appears | Confirm the router is powered, configured and connected to the LAN; investigate local discovery before resetting endpoints. |
+| No border router appears | Check power and the LAN connection. If the router works in its own app, check [local multicast discovery](/home-assistant-matter-thread/home-assistant-matter-ipv6-multicast/) before resetting any devices. |
 | A network appears but cannot be made preferred | Check whether Home Assistant has that network's credentials. Discovery and possession of credentials are separate. |
-| Pairing uses an unexpected network | Check the phone's Thread credentials and the current Companion app commissioning procedure. |
+| Pairing uses an unexpected network | Compare the phone's Thread network with the one you intended to use. Follow the [pairing checklist](/home-assistant-matter-thread/home-assistant-matter-commissioning-troubleshooting/) to identify where setup stopped. |
 | Devices join but are unreachable | Check the local IPv6 path to the Matter controller, then coverage and powered Thread routers. |
 | One device fails after a powered plug moves | Test near known coverage or restore that plug before changing the whole network. |
+
+**Did one device fail or did several go offline together?** Check a second device on the same Thread network from Home Assistant. If it responds, start with the first device's power and placement. If both stopped responding at the same time, check their shared border router and local network path before re-pairing either device.
+
+**Unsure whether the device uses Thread?** Check the model's specifications for [Matter over Wi-Fi or Matter over Thread](/home-assistant-matter-thread/matter-over-wifi-vs-thread/). A Wi-Fi model does not need a Thread border router.
 
 A Thread Border Router connects the Thread mesh to adjacent IP networks such as Ethernet or Wi-Fi. It is not automatically the Matter controller; one product may provide both roles.
 

@@ -1,6 +1,6 @@
 ---
-title: "Ham Radio Technician Exam Math: Formulas, Units and dB Anchors"
-description: "A compact Technician exam math guide covering Ohm's Law, DC power, wavelength, metric conversions, and the main decibel power-ratio landmarks."
+title: "Ham Radio Technician Exam Math: Formulas and Examples"
+description: "Find the right formula for volts, amps, ohms, watts or wavelength. Follow worked Technician exam examples, convert units and check dB power ratios."
 published: 2026-09-24
 summary: "Keep the small amount of Technician math predictable: identify the quantity and unit first, select the relationship, substitute values with units, and check whether the answer is physically sensible."
 order: 3
@@ -10,9 +10,21 @@ related:
   - technician-license-privilege-landmarks
 ---
 
-The Technician exam does not require a large mathematics toolkit.
+## Which formula do I need?
 
-The useful approach is to keep a small set of relationships clear enough that you can recognize what a question is asking and calculate without guessing.
+Start with the unit the question asks for. In the first four rows, the same circuit has a 12 V supply and a 6 Ω resistance. Each row shows how to find one missing value.
+
+| Find | Formula | Worked example |
+| --- | --- | --- |
+| Current (A) | I = E ÷ R | 12 V ÷ 6 Ω = **2 A** |
+| Voltage (V) | E = I × R | 2 A × 6 Ω = **12 V** |
+| Resistance (Ω) | R = E ÷ I | 12 V ÷ 2 A = **6 Ω** |
+| DC power (W) | P = E × I | 12 V × 2 A = **24 W** |
+| Wavelength (m) | 300 ÷ frequency in MHz | 300 ÷ 146 ≈ **2.05 m** |
+
+**Try it with milliamps.** A receiver draws 250 mA from a 12 V supply. How much power does it use?
+
+Divide 250 by 1,000 to get 0.25 A. Multiply 12 V by 0.25 A to get **3 W**. Check by working backward. Dividing 3 W by 12 V gives 0.25 A, the original current.
 
 ## Start with the four quantities
 

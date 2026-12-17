@@ -1,14 +1,25 @@
 ---
-title: "Underfloor Heating Thermostat Settings Explained"
-description: "Understand room and floor readings, heat-demand symbols, overrides and schedules on UK underfloor heating thermostats without changing installer settings."
+title: "Underfloor Heating Thermostat Settings: Room, Floor and Timer"
+description: "Check why your underfloor heating starts early, changes temperature or shows a heating symbol while the room stays cold. Identify room and floor readings first."
 published: 2026-10-23
-updated: 2026-12-12
+updated: 2026-12-17
 summary: "Learn which thermostat number, icon and schedule is actually controlling your underfloor heating."
 order: 2
 related: ["underfloor-heating-not-getting-warm", "should-underfloor-heating-be-on-all-the-time"]
 ---
 
-**The thermostat is a request for heat, not proof that heat is reaching the floor.** This is especially important with wet underfloor heating, where heat-source controls, pumps and manifold zones sit between a room controller and warmth in the room.
+## Which temperature is my thermostat showing?
+
+Look for the label beside the number. **Room** or **Air** usually means the current air temperature. **Set** or **Target** means the temperature the controller is aiming for. **Floor** can refer to a separate probe. If the display has no label, check the model manual before adjusting anything.
+
+| What you notice | First check |
+| --- | --- |
+| You select 21°C and the screen shows 18°C seconds later | View the target again. If it still says 21°C and the room reads 18°C, the display has switched back to the measured temperature. |
+| The target itself drops at the same time each evening | Compare the end of the timed hold with the next scheduled period. |
+| Heating starts before the programmed time | Check whether the time means “start heating” or “room ready by”. Look for optimum start in the user guide. |
+| The heating symbol stays on but the room remains cold | Check what the symbol means for your model, then use the [room not warming up checklist](/underfloor-heating-owners/underfloor-heating-not-getting-warm/). |
+
+These temperatures illustrate how to read the screen. Keep the installed floor limit unchanged.
 
 ## Why does my thermostat keep changing back?
 
@@ -85,7 +96,5 @@ Copy these fields into your notes before contacting the installer. Photographs o
 | Active mode | Programme, manual, timed hold, away or holiday |
 | Desired comfort period | When you need the room comfortable, rather than just when you noticed the icon |
 | Observation | Time, actual room reading and what changed after an ordinary user adjustment |
-
-**Illustrative example:** a timed hold expires and the target returns to the next programme level. That sequence is different from the room failing to warm while a higher target remains active. Record which happened so support can investigate the right issue. It is not a reason to raise protected floor limits or adjust the manifold.
 
 For schedule decisions see [whether underfloor heating should be on all the time](/underfloor-heating-owners/should-underfloor-heating-be-on-all-the-time/). [*Living With Underfloor Heating*](/books/living-with-underfloor-heating/) includes a thermostat translation exercise, zone inventory and printable system passport.

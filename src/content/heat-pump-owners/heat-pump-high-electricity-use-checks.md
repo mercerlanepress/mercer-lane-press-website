@@ -46,6 +46,8 @@ To translate recorded kWh and your tariff into cost, use the [heat pump running 
 
 ## 3. Compare periods that mean something
 
+If you have two UK electricity bills, [compare the daily kWh and unit prices](/tools/heat-pump-bill-increase-analyser/) before changing the heating schedule. A longer billing period can increase the total even when daily use falls. Whole-house bills alone cannot tell you how much the heat pump used.
+
 “Monday used 30 kWh and Tuesday used 42 kWh” is weak evidence without context.
 
 Ask what changed.
